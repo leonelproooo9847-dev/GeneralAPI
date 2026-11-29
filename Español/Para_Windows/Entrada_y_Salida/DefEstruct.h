@@ -1,10 +1,10 @@
 #ifndef DEF_ESTRUCT_H
     #define DEF_ESTRUCT_H "NumCab: 7"
-    #define CAMBIO_DEF_ESTRUCT 3
+    #define CAMBIO_DEF_ESTRUCT 4
 
     #include "../../DefGeneral.h"
 
-    typedef struct _EVENTO_TECLA {
+    typedef struct {
         char   CARACTER_UNICODE[4];
         Byte_t BYTES_ESCRITOS;
         Byte_t TIPO_DE_EVENTO;
@@ -26,7 +26,7 @@
     /*----------------------------------------------------------------------------*/
 
 
-    typedef struct _ENTRADA_PARAMs {
+    typedef struct {
         char*   _PUNTERO_BUFFER_DE_ENTRADA_;
         size_t  _LONGITUD_DEL_BUFFER_;
         Bool_t  _PERMITIR_CONFIGURACION_;
@@ -49,9 +49,18 @@
     /*----------------------------------------------------------------------------*/
 
 
-    typedef struct _DATOS_DE_COD_PAG {
+    typedef struct {
         Byte_t COD_PAG_ENTRADA;
         Byte_t COD_PAG_SALIDA;
     } DATOS_DE_COD_PAG;
+
+
+    /*----------------------------------------------------------------------------*/
+
+
+    typedef struct {
+        Byte_t RETORNO_DE_ERROR;
+        U32 ERROR_OS;
+    } REGISTROS_ERROR_EntradaSalida;
     
 #endif
