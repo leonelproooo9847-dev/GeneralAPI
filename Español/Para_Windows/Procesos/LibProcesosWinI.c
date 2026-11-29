@@ -7,7 +7,7 @@ typedef struct {
     U16 REG_CrearProceso;
     Byte_t REG_CerrarManejadoresDeProceso;
     Byte_t REG_TerminarProceso;
-    Byte_t REG_EsperaDeTerminacion;
+    U16 REG_EsperaDeTerminacion;
     struct {
         ADMIN_ERROR REG_CerrarManejador;
         ADMIN_ERROR REG_CrearProceso;
@@ -67,7 +67,7 @@ static void ColocarDatosReg(
             if (PUNTERO__RETORNO == NULL) {
                 REGISTRO_DE_ERROR_OS_LibProcesos.REG_EsperaDeTerminacion = 0;
             } else {
-                REGISTRO_DE_ERROR_OS_LibProcesos.REG_EsperaDeTerminacion = TipoDesref(Byte_t);
+                REGISTRO_DE_ERROR_OS_LibProcesos.REG_EsperaDeTerminacion = TipoDesref(U16);
             }
             REGISTRO_DE_ERROR_OS_LibProcesos.Campo_registros_os.REG_EsperaDeTerminacion = ERROR_OS;
         break;
@@ -76,8 +76,31 @@ static void ColocarDatosReg(
     #undef TipoDesref
 }
 
-#define ColocarDatosRegAuto(x, y, z) {Byte_t error = x; ColocarDatosReg(&error, y, z);}
-
+#define ColocarDatosRegAuto(x, y, z) {                    \
+    Byte_t FUNCION_ESPECIFICA = (Byte_t)(z);              \
+    ADMIN_ERROR ERROR_DEL_SISTEMA = (ADMIN_ERROR)(y);     \
+    switch (FUNCION_ESPECIFICA) {                         \
+\
+        case Especif_CrearProceso:                        \
+        case Especif_EsperaDeTerminacion: {               \
+            U16 ERROR_FUNCION_16BIT = (U16)(x);           \
+            ColocarDatosReg(                              \
+                &ERROR_FUNCION_16BIT,                     \
+                ERROR_DEL_SISTEMA,                        \
+                FUNCION_ESPECIFICA                        \
+            );                                            \
+        } break;                                          \
+\
+        default: {                                        \
+            Byte_t ERROR_FUNCION_8BIT = (Byte_t)(x);      \
+            ColocarDatosReg(                              \
+                &ERROR_FUNCION_8BIT,                      \
+                ERROR_DEL_SISTEMA,                        \
+                FUNCION_ESPECIFICA                        \
+            );                                            \
+        } break;                                          \
+    }                                                     \
+}
 
 
 //IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
@@ -151,49 +174,21 @@ U16 CrearProceso(
 ) {
     #define dParams         (*PARAMETROS_ENTRADA)
     #define dInformacion    (*INFORMACION_SALIDA)
-    #define limpiar_recursos {CloseHandle(NUL_ARCH); if (forz_error == Si) {CloseHandle(hErrorDuplicado);}if (forz_input == Si) {CloseHandle(hInputDuplicado);}if (forz_output == Si) {CloseHandle(hOutputDuplicado);}}
-
-    /* Estructuras utilizadas:
-        typedef struct {
-            char* _TEXTP_C__DIRECCION_DEL_EJECUTABLE_;
-            char* _PUNTERO_BUFFER_MODIFICABLE__LINEA_DE_COMANDOS_;
-            Bool_t ACTIVAR_CONFIGURACION;
-            struct {
-                Bool_t CREAR_VENTANA;
-                struct {
-                    Bool_t PREDETERMINADOS;
-                    U32 _POS_EJE_Y_;
-                    U32 _POS_EJE_X_;
-                    U32 _TAM_EJE_Y_;
-                    U32 _TAM_EJE_X_;
-                } Campo_dimenciones_de_ventana;
-                Bool_t NOMBRAR_VENTANA;
-                char* _TEXTO_C__NOMBRE_DE_LA_VENTANA_;
-                Bool_t PERMITIR_HERENCIA_DE_CONSOLA;
-                struct {
-                    Bool_t HEREDAR_FLUJO_OUTPUT;
-                    Bool_t HEREDAR_FLUJO_ERROR;
-                    Bool_t HEREDAR_FLUJO_INPUT;
-                    Byte_t _BANDERAS__FORZAR_LA_HERENCIA_EN_;
-                    Bool_t TERMINAR_SI_NO_ES_HEREDABLE_Y_NO_SE_FUERZA_HERENCIA;
-                } Campo_herencias;
-            } Campo_configuracion;
-        } PARAMETROS_DEL_PROCESO;
-
-        typedef struct {
-            struct { // no es necesario que lo vea el programador
-                MANEJADOR MANEJADOR_DEL_PROCESO;
-                MANEJADOR MANEJADOR_DEL_HILO;
-            } Campo_manejadores;
-            U32 PROCESO_ID;
-            U32 HILO_ID;
-        } INFORMACION_DEL_PROCESO;
-    */
-
-    if (PARAMETROS_ENTRADA == NULL) {
-        ColocarDatosRegAuto(CrearProceso_Error_Estructura_Parametros_NULL, 0, Especif_CrearProceso);
-        return CrearProceso_Error_Estructura_Parametros_NULL;
+    #define limpiar_recursos {\
+        if (NUL_ARCH != NULL && NUL_ARCH != INVALID_HANDLE_VALUE) {\
+            CloseHandle(NUL_ARCH); NUL_ARCH = NULL;\
+        }\
+        if (forz_error == Si && hErrorDuplicado != NULL) {\
+            CloseHandle(hErrorDuplicado); hErrorDuplicado = NULL;\
+        }\
+        if (forz_input == Si && hInputDuplicado != NULL) {\
+            CloseHandle(hInputDuplicado); hInputDuplicado = NULL;\
+        }\
+        if (forz_output == Si && hOutputDuplicado != NULL) {\
+            CloseHandle(hOutputDuplicado); hOutputDuplicado = NULL;\
+        }\
     }
+
     if (INFORMACION_SALIDA == NULL) {
         ColocarDatosRegAuto(CrearProceso_Error_Estructura_Informacion_NULL, 0, Especif_CrearProceso);
         return CrearProceso_Error_Estructura_Informacion_NULL;
@@ -203,6 +198,11 @@ U16 CrearProceso(
     dInformacion.HILO_ID = 0;
     dInformacion.Campo_manejadores.MANEJADOR_DEL_PROCESO = NULL;
     dInformacion.Campo_manejadores.MANEJADOR_DEL_HILO = NULL;
+
+    if (PARAMETROS_ENTRADA == NULL) {
+        ColocarDatosRegAuto(CrearProceso_Error_Estructura_Parametros_NULL, 0, Especif_CrearProceso);
+        return CrearProceso_Error_Estructura_Parametros_NULL;
+    }
 
     char* dir_ejecutable    = NULL;
     char* linea_de_comandos = NULL;
@@ -367,8 +367,6 @@ U16 CrearProceso(
         herencia_de_consola == Si && flujo_heredar != 0
     ) {
         informacion_1.StartupInfo.dwFlags |= STARTF_USESTDHANDLES;
-
-        // TODO: Probarlo
         
         HANDLE PROCESO_ACTUAL = GetCurrentProcess();
 
@@ -376,15 +374,15 @@ U16 CrearProceso(
             hError = GetStdHandle(STD_ERROR_HANDLE);
 
             if (hError == NULL || hError == INVALID_HANDLE_VALUE) {
-                CloseHandle(NUL_ARCH);
                 ColocarDatosRegAuto(CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdErr, GetLastError(), Especif_CrearProceso);
+                CloseHandle(NUL_ARCH);
                 return CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdErr;
             }
 
             DWORD InfoH = 0;
             if (GetHandleInformation(hError, &InfoH) == FALSE) {
-                CloseHandle(NUL_ARCH);
                 ColocarDatosRegAuto(CrearProceso_Error_GetHanldeInformation_stdErr, GetLastError(), Especif_CrearProceso);
+                CloseHandle(NUL_ARCH);
                 return CrearProceso_Error_GetHanldeInformation_stdErr;
             }
 
@@ -404,8 +402,8 @@ U16 CrearProceso(
                             DUPLICATE_SAME_ACCESS
                         ) == FALSE
                     ) {
-                        CloseHandle(NUL_ARCH);
                         ColocarDatosRegAuto(CrearProceso_Error_DuplicateHandle_stdErr, GetLastError(), Especif_CrearProceso);
+                        CloseHandle(NUL_ARCH);
                         return CrearProceso_Error_DuplicateHandle_stdErr;
                     }
 
@@ -416,8 +414,8 @@ U16 CrearProceso(
                     forz_error = No;
 
                     if (terminar) {
-                        CloseHandle(NUL_ARCH);
                         ColocarDatosRegAuto(CrearProceso_Error_stdErr_No_Heredable, 0, Especif_CrearProceso);
+                        CloseHandle(NUL_ARCH);
                         return CrearProceso_Error_stdErr_No_Heredable;
                     }
                 }
@@ -433,21 +431,21 @@ U16 CrearProceso(
         if (flujo_heredar&FLUJO_INPUT) {
             hInput = GetStdHandle(STD_INPUT_HANDLE);
             if (hInput == NULL || hInput == INVALID_HANDLE_VALUE) {
+                ColocarDatosRegAuto(CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdIn, GetLastError(), Especif_CrearProceso);
                 CloseHandle(NUL_ARCH);
                 if (forz_error == Si) {
                     CloseHandle(hErrorDuplicado);
                 }
-                ColocarDatosRegAuto(CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdIn, GetLastError(), Especif_CrearProceso);
                 return CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdIn;
             }
 
             DWORD InfoH = 0;
             if (GetHandleInformation(hInput, &InfoH) == FALSE) {
+                ColocarDatosRegAuto(CrearProceso_Error_GetHanldeInformation_stdIn, GetLastError(), Especif_CrearProceso);
                 CloseHandle(NUL_ARCH);
                 if (forz_error == Si) {
                     CloseHandle(hErrorDuplicado);
                 }
-                ColocarDatosRegAuto(CrearProceso_Error_GetHanldeInformation_stdIn, GetLastError(), Especif_CrearProceso);
                 return CrearProceso_Error_GetHanldeInformation_stdIn;
             }
 
@@ -466,11 +464,11 @@ U16 CrearProceso(
                             DUPLICATE_SAME_ACCESS
                         ) == FALSE
                     ) {
+                        ColocarDatosRegAuto(CrearProceso_Error_DuplicateHandle_stdIn, GetLastError(), Especif_CrearProceso);
                         CloseHandle(NUL_ARCH);
                         if (forz_error == Si) {
                             CloseHandle(hErrorDuplicado);
                         }
-                        ColocarDatosRegAuto(CrearProceso_Error_DuplicateHandle_stdIn, GetLastError(), Especif_CrearProceso);
                         return CrearProceso_Error_DuplicateHandle_stdIn;
                     }
 
@@ -481,11 +479,11 @@ U16 CrearProceso(
                     forz_input = No;
 
                     if (terminar) {
+                        ColocarDatosRegAuto(CrearProceso_Error_stdIn_No_Heredable, 0, Especif_CrearProceso);
                         CloseHandle(NUL_ARCH);
                         if (forz_error == Si) {
                             CloseHandle(hErrorDuplicado);
                         }
-                        ColocarDatosRegAuto(CrearProceso_Error_stdIn_No_Heredable, 0, Especif_CrearProceso);
                         return CrearProceso_Error_stdIn_No_Heredable;
                     }
                 }
@@ -501,6 +499,7 @@ U16 CrearProceso(
         if (flujo_heredar & FLUJO_OUTPUT) {
             hOutput = GetStdHandle(STD_OUTPUT_HANDLE);
             if (hOutput == NULL || hOutput == INVALID_HANDLE_VALUE) {
+                ColocarDatosRegAuto(CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdOut, GetLastError(), Especif_CrearProceso);
                 CloseHandle(NUL_ARCH);
                 if ( forz_error == Si) {
                     CloseHandle(hErrorDuplicado);
@@ -508,12 +507,12 @@ U16 CrearProceso(
                 if (forz_input == Si) {
                     CloseHandle(hInputDuplicado);
                 }
-                ColocarDatosRegAuto(CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdOut, GetLastError(), Especif_CrearProceso);
                 return CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdOut;
             }
 
             DWORD InfoH = 0;
             if (GetHandleInformation(hOutput, &InfoH) == FALSE) {
+                ColocarDatosRegAuto(CrearProceso_Error_GetHandleInformation_stdOut, GetLastError(), Especif_CrearProceso);
                 CloseHandle(NUL_ARCH);
                 if (forz_error == Si) {
                     CloseHandle(hErrorDuplicado);
@@ -521,7 +520,6 @@ U16 CrearProceso(
                 if (forz_input == Si) {
                     CloseHandle(hInputDuplicado);
                 }
-                ColocarDatosRegAuto(CrearProceso_Error_GetHandleInformation_stdOut, GetLastError(), Especif_CrearProceso);
                 return CrearProceso_Error_GetHandleInformation_stdOut;
             }
 
@@ -540,6 +538,7 @@ U16 CrearProceso(
                             DUPLICATE_SAME_ACCESS
                         ) == FALSE
                     ) {
+                        ColocarDatosRegAuto(CrearProceso_Error_DuplicateHandle_stdOut, GetLastError(), Especif_CrearProceso);
                         CloseHandle(NUL_ARCH);
                         if (forz_error == Si) {
                             CloseHandle(hErrorDuplicado);
@@ -547,7 +546,6 @@ U16 CrearProceso(
                         if (forz_input == Si) {
                             CloseHandle(hInputDuplicado);
                         }
-                        ColocarDatosRegAuto(CrearProceso_Error_DuplicateHandle_stdOut, GetLastError(), Especif_CrearProceso);
                         return CrearProceso_Error_DuplicateHandle_stdOut;
                     }
 
@@ -558,6 +556,7 @@ U16 CrearProceso(
                     forz_output = No;
 
                     if (terminar) {
+                        ColocarDatosRegAuto(CrearProceso_Error_stdOut_No_Heredable, 0, Especif_CrearProceso);
                         CloseHandle(NUL_ARCH);
                         if (forz_error == Si) {
                             CloseHandle(hErrorDuplicado);
@@ -565,7 +564,6 @@ U16 CrearProceso(
                         if (forz_input == Si) {
                             CloseHandle(hInputDuplicado);
                         }
-                        ColocarDatosRegAuto(CrearProceso_Error_stdOut_No_Heredable, 0, Especif_CrearProceso);
                         return CrearProceso_Error_stdOut_No_Heredable;
                     }
                 }
@@ -608,34 +606,34 @@ U16 CrearProceso(
                 &LONGITUD_LISTA
             ) == TRUE
         ) {
-            limpiar_recursos
             ColocarDatosRegAuto(CrearProceso_Error_InitializeProcThreadAttributeList_Caso_1, 0, Especif_CrearProceso);
+            limpiar_recursos
             return CrearProceso_Error_InitializeProcThreadAttributeList_Caso_1;
         }
         if (GetLastError() != ERROR_INSUFFICIENT_BUFFER) {
-            limpiar_recursos
             ColocarDatosRegAuto(CrearProceso_Error_InitializeProcThreadAttributeList_Caso_2, GetLastError(), Especif_CrearProceso);
+            limpiar_recursos
             return CrearProceso_Error_InitializeProcThreadAttributeList_Caso_2;
         }
         if (LONGITUD_LISTA == 0) {
-            limpiar_recursos
             ColocarDatosRegAuto(CrearProceso_Error_InitializeProcThreadAttributeList_Caso_3, 0, Especif_CrearProceso);
+            limpiar_recursos
             return CrearProceso_Error_InitializeProcThreadAttributeList_Caso_3;
         }
 
         heap_proceso = GetProcessHeap();
 
         if (heap_proceso == NULL) {
-            limpiar_recursos
             ColocarDatosRegAuto(CrearProceso_Error_GetProcessHeap, GetLastError(), Especif_CrearProceso);
+            limpiar_recursos
             return CrearProceso_Error_GetProcessHeap;
         }
 
         PunteroLista = (LPPROC_THREAD_ATTRIBUTE_LIST)HeapAlloc(heap_proceso, 0, LONGITUD_LISTA);
 
         if (PunteroLista == NULL) {
+            ColocarDatosRegAuto(CrearProceso_Error_HeapAlloc, 0, Especif_CrearProceso);
             limpiar_recursos
-            ColocarDatosRegAuto(CrearProceso_Error_HeapAlloc, GetLastError(), Especif_CrearProceso);
             return CrearProceso_Error_HeapAlloc;
         }
 
@@ -649,9 +647,9 @@ U16 CrearProceso(
                 &LONGITUD_LISTA
             ) == FALSE
         ) {
+            ColocarDatosRegAuto(CrearProceso_Error_InitializeProcThreadAttributeList_Caso_4, GetLastError(), Especif_CrearProceso);
             limpiar_recursos
             HeapFree(heap_proceso, 0, PunteroLista);
-            ColocarDatosRegAuto(CrearProceso_Error_InitializeProcThreadAttributeList_Caso_4, GetLastError(), Especif_CrearProceso);
             return CrearProceso_Error_InitializeProcThreadAttributeList_Caso_4;
         }
 
@@ -666,10 +664,10 @@ U16 CrearProceso(
                 NULL
             ) == FALSE
         ) {
+            ColocarDatosRegAuto(CrearProceso_Error_UpdateProcThreadAttribute, GetLastError(), Especif_CrearProceso);
             DeleteProcThreadAttributeList(PunteroLista);
             HeapFree(heap_proceso, 0, PunteroLista);
             limpiar_recursos
-            ColocarDatosRegAuto(CrearProceso_Error_UpdateProcThreadAttribute, GetLastError(), Especif_CrearProceso);
             return CrearProceso_Error_UpdateProcThreadAttribute;
         }
 
@@ -701,8 +699,9 @@ U16 CrearProceso(
         &info_proceso
     );
 
-    
-    
+    if (exito == FALSE) {
+        ColocarDatosRegAuto(CrearProceso_Error_CreateProcessA, GetLastError(), Especif_CrearProceso);
+    }
 
     if (Creacion_de_lista_de_herencias == Si) {
         DeleteProcThreadAttributeList(PunteroLista);
@@ -714,14 +713,12 @@ U16 CrearProceso(
         herencia_de_consola == Si && 
         flujo_heredar != 0
     ) limpiar_recursos
-    
 
     if (exito == FALSE) {
         dInformacion.PROCESO_ID = 0;
         dInformacion.HILO_ID = 0;
         dInformacion.Campo_manejadores.MANEJADOR_DEL_PROCESO = NULL;
         dInformacion.Campo_manejadores.MANEJADOR_DEL_HILO = NULL;
-        ColocarDatosRegAuto(CrearProceso_Error_CreateProcessA, GetLastError(), Especif_CrearProceso);
         return CrearProceso_Error_CreateProcessA;
     } else {
         dInformacion.PROCESO_ID = info_proceso.dwProcessId; 
@@ -751,6 +748,7 @@ Byte_t CerrarManejadoresDeProceso(
         return CerrarManejadoresDeProceso_Error_Estructura_Informacion_NULL;
     }
 
+
     WINBOOL error = FALSE;
     if (dInformacion.Campo_manejadores.MANEJADOR_DEL_HILO != NULL && dInformacion.Campo_manejadores.MANEJADOR_DEL_HILO != INVALID_HANDLE_VALUE) {
         error = CloseHandle(dInformacion.Campo_manejadores.MANEJADOR_DEL_HILO);
@@ -758,6 +756,7 @@ Byte_t CerrarManejadoresDeProceso(
             ColocarDatosRegAuto(CerrarManejadoresDeProceso_Error_CloseHandle_Hilo, GetLastError(), Especif_CerrarManejadoresDeProceso);
             return CerrarManejadoresDeProceso_Error_CloseHandle_Hilo;
         }
+        dInformacion.Campo_manejadores.MANEJADOR_DEL_HILO = NULL;
     }
 
     if (dInformacion.Campo_manejadores.MANEJADOR_DEL_PROCESO != NULL && dInformacion.Campo_manejadores.MANEJADOR_DEL_PROCESO != INVALID_HANDLE_VALUE) {
@@ -766,7 +765,9 @@ Byte_t CerrarManejadoresDeProceso(
             ColocarDatosRegAuto(CerrarManejadoresDeProceso_Error_CloseHandle_Proceso, GetLastError(), Especif_CerrarManejadoresDeProceso);
             return CerrarManejadoresDeProceso_Error_CloseHandle_Proceso;
         }
+        dInformacion.Campo_manejadores.MANEJADOR_DEL_PROCESO = NULL;
     }
+
 
     #undef dInformacion
     ColocarDatosReg(NULL, 0, Especif_CerrarManejadoresDeProceso);
@@ -818,6 +819,9 @@ Byte_t TerminarProceso(
                 return TerminarProceso_Error_CerrarManejadorDeProceso;
             }
         }
+    } else {
+        ColocarDatosRegAuto(TerminarProceso_ErrorNOFATAL_WaitForSingleObject_Identificador_No_Correspondiente, 0, Especif_TerminarProceso);
+        return TerminarProceso_ErrorNOFATAL_WaitForSingleObject_Identificador_No_Correspondiente;
     }
 
     #undef dInformacion
@@ -841,7 +845,12 @@ U16 EsperaDeTerminacion (
         return EsperaDeTerminacion_Error_Parametro_Estructura_NULL;
     }
 
-    DWORD Espera = (DWORD)TIEMPO_DE_ESPERA__MILLISEGUNDOS;
+    DWORD Espera = 0;
+    if (INFINITAMENTE == TIEMPO_DE_ESPERA__MILLISEGUNDOS) {
+        Espera = INFINITE;
+    } else {
+        Espera = (DWORD)TIEMPO_DE_ESPERA__MILLISEGUNDOS;
+    }
 
     DWORD Codigo = WaitForSingleObject(
         desInfo.Campo_manejadores.MANEJADOR_DEL_PROCESO, 
@@ -858,24 +867,27 @@ U16 EsperaDeTerminacion (
                     &CodSalida
                 ) == FALSE
             ) {
-                ColocarDatosRegAuto(EsperaDeTerminacion_Error_GetExitCodeProcess, GetLastError(), Especif_EsperaDeTerminacion);
+                ColocarDatosRegAuto((EsperaDeTerminacion_Error_GetExitCodeProcess | INFO__PROCESO_TERMINADO), GetLastError(), Especif_EsperaDeTerminacion);
                 return EsperaDeTerminacion_Error_GetExitCodeProcess | INFO__PROCESO_TERMINADO;
             }
 
             *RETORNO_DEL_PROCESO_TERMINADO = (U32)CodSalida;
         }
 
+        ColocarDatosRegAuto(INFO__PROCESO_TERMINADO, 0, Especif_EsperaDeTerminacion);
         return INFO__PROCESO_TERMINADO;
 
     } else if (Codigo == WAIT_TIMEOUT) {
+        ColocarDatosRegAuto(INFO__TIEMPO_AGOTADO, 0, Especif_EsperaDeTerminacion);
         return INFO__TIEMPO_AGOTADO;
     } else if (Codigo == WAIT_ABANDONED) {
+        ColocarDatosRegAuto(INFO__ABANDONO_SIN_LIBERAR_MUTEX, 0, Especif_EsperaDeTerminacion);
         return INFO__ABANDONO_SIN_LIBERAR_MUTEX;
     } else if (Codigo == WAIT_FAILED) {
         ColocarDatosRegAuto(EsperaDeTerminacion_Error_WaitForSingleObject, GetLastError(), Especif_EsperaDeTerminacion);
         return EsperaDeTerminacion_Error_WaitForSingleObject;
     }
     
+    ColocarDatosRegAuto(EsperaDeTerminacion_Error_WaitForSingleObject_Codigo_Desconocido, 0, Especif_EsperaDeTerminacion);
     return EsperaDeTerminacion_Error_WaitForSingleObject_Codigo_Desconocido;
-    
 }
