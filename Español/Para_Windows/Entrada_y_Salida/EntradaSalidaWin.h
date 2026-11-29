@@ -1,6 +1,6 @@
 #ifndef ENTRADA_SALIDA_WIN_H
     #define ENTRADA_SALIDA_WIN_H "NumCab: 9"
-    #define CAMBIO_ENTRADA_SALIDA_WIN 2
+    #define CAMBIO_ENTRADA_SALIDA_WIN 3
 
     // apartado de inclusiones:
     #include "../../DefGeneral.h"
@@ -11,6 +11,10 @@
 
 
     // definiciones de funciones:
+    //=========================================================================
+    REGISTROS_ERROR_EntradaSalida ObtenerRegistrosEntradaSalida(
+        Byte_t FUNCION_ESPECIFICA
+    );
     //=========================================================================
     void ImprimirTipoTecla(
         Byte_t TECLA_ESPECIAL_A_IMPRIMIR
