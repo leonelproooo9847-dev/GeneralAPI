@@ -1,7 +1,7 @@
 // DefGeneral.h
 #ifndef DEF_GNRAL_H 
     #define DEF_GNRAL_H "NumCab: 1"
-    #define CAMBIO_DEF_GENERAL 2
+    #define CAMBIO_DEF_GENERAL 4
 
     #define WINDOWS_32BIT 0x10
     #define WINDOWS_64BIT 0x20
@@ -59,25 +59,28 @@
     #define CONSOLA_INPUT  FLUJO_INPUT
     #define CONSOLA_ERROR  FLUJO_ERROR
 
-    #define UTILIZAR_DEF_TIPOS_H  Si // <- cambiar
-
     // apartado de incluciones
     #include <stddef.h>
-    #if UTILIZAR_DEF_TIPOS_H
-        #include "DefTipos.h"
-    #else
-        #include <stdint.h>
+    #include <stdint.h>
 
-        typedef int8_t   S8;
-        typedef int16_t  S16;
-        typedef int32_t  S32;
-        typedef int64_t  S64;
+    typedef int8_t   S8;
+    typedef int16_t  S16;
+    typedef int32_t  S32;
+    
+    typedef uint8_t  U8;
+    typedef uint16_t U16;
+    typedef uint32_t U32;
 
-        typedef uint8_t  U8;
-        typedef uint16_t U16;
-        typedef uint32_t U32;
+    #if defined INT64_MAX
+        #define U64_DEFINIDO 1
         typedef uint64_t U64;
-
-        typedef uintptr_t UPTR;
+        typedef int64_t  S64;
+    #else
+        #define U64_DEFINIDO 0
     #endif
+    
+    typedef uintptr_t UPTR;
+
+    typedef U32 ADMIN_ERROR;
+
 #endif
