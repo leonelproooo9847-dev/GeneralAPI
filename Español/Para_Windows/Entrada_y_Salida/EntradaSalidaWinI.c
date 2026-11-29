@@ -53,7 +53,72 @@ static REGISTROS_EntradaSalida REG_EntradaSalida = {0};
 //IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 //IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 
+static void ColocarDatosReg(
+    Byte_t RETORNO_DE_FUNCION,
+    U32 ERROR_DE_WINDOWS,
+    Byte_t CONTEXTO_DE_FUNCION
+) {
+    // resetea el nuevo estado de la función
+    if (CONTEXTO_DE_FUNCION != 0) {
+        switch (CONTEXTO_DE_FUNCION)
+        {
+            case Especif_CapturarTeclaUTF8         : REG_EntradaSalida.REG_CapturarTeclaUTF8     = RETORNO_DE_FUNCION; break;
+            case Especif_CambiarCodigoDePagina     : REG_EntradaSalida.REG_CambiarCodigoDePagina = RETORNO_DE_FUNCION; break;
+            case Especif_ObtenerCodigoDePagina     : REG_EntradaSalida.REG_ObtenerCodigoDePagina = RETORNO_DE_FUNCION; break;
+            case Especif_LimpiarConsola            : REG_EntradaSalida.REG_LimpiarConsola        = RETORNO_DE_FUNCION; break;
+            case Especif_Entrada                   : REG_EntradaSalida.REG_Entrada               = RETORNO_DE_FUNCION; break;
+            case Especif_Escribir                  : REG_EntradaSalida.REG_Escribir              = RETORNO_DE_FUNCION; break;
+            default:
+                ;
+        }
+        switch (CONTEXTO_DE_FUNCION)
+        {
+            case Especif_CapturarTeclaUTF8         : REG_EntradaSalida.Campo_registros_os.REG_CapturarTeclaUTF8     = ERROR_DE_WINDOWS; break;
+            case Especif_CambiarCodigoDePagina     : REG_EntradaSalida.Campo_registros_os.REG_CambiarCodigoDePagina = ERROR_DE_WINDOWS; break;
+            case Especif_ObtenerCodigoDePagina     : REG_EntradaSalida.Campo_registros_os.REG_ObtenerCodigoDePagina = ERROR_DE_WINDOWS; break;
+            case Especif_LimpiarConsola            : REG_EntradaSalida.Campo_registros_os.REG_LimpiarConsola        = ERROR_DE_WINDOWS; break;
+            case Especif_Escribir                  : REG_EntradaSalida.Campo_registros_os.REG_Escribir              = ERROR_DE_WINDOWS; break;
+            default:
+                ;
+        }
+    }
+}
 
+REGISTROS_ERROR_EntradaSalida ObtenerRegistrosEntradaSalida(
+    Byte_t FUNCION_ESPECIFICA
+) {
+    REGISTROS_ERROR_EntradaSalida error = {0};
+
+    switch (FUNCION_ESPECIFICA)
+    {
+        case Especif_CapturarTeclaUTF8:
+            error.ERROR_OS = REG_EntradaSalida.Campo_registros_os.REG_CapturarTeclaUTF8;
+            error.RETORNO_DE_ERROR = REG_EntradaSalida.REG_CapturarTeclaUTF8;
+        break;
+        case Especif_CambiarCodigoDePagina:
+            error.ERROR_OS = REG_EntradaSalida.Campo_registros_os.REG_CambiarCodigoDePagina;
+            error.RETORNO_DE_ERROR = REG_EntradaSalida.REG_CambiarCodigoDePagina;
+        break;
+        case Especif_ObtenerCodigoDePagina:
+            error.ERROR_OS = REG_EntradaSalida.Campo_registros_os.REG_ObtenerCodigoDePagina;
+            error.RETORNO_DE_ERROR = REG_EntradaSalida.REG_ObtenerCodigoDePagina;
+        break;
+        case Especif_LimpiarConsola:
+            error.ERROR_OS = REG_EntradaSalida.Campo_registros_os.REG_LimpiarConsola;
+            error.RETORNO_DE_ERROR = REG_EntradaSalida.REG_LimpiarConsola;
+        break;
+        case Especif_Entrada:
+            error.ERROR_OS = 0;
+            error.RETORNO_DE_ERROR = REG_EntradaSalida.REG_Entrada;
+        break;
+        case Especif_Escribir:
+            error.ERROR_OS = REG_EntradaSalida.Campo_registros_os.REG_Escribir;
+            error.RETORNO_DE_ERROR = REG_EntradaSalida.REG_Escribir;
+        break;
+    }
+
+    return error;
+}
 
 void ImprimirTipoTecla(
     Byte_t TECLA_ESPECIAL_A_IMPRIMIR
@@ -127,8 +192,14 @@ Byte_t CapturarTeclaUTF8(
     #define dtecla (*tecla)
     #define dinfo   (*INFORMACION_DE_LA_TECLA)
 
-    if (INFORMACION_DE_LA_TECLA == NULL)
-        return GENERAL_Error_Puntero_NULL;
+    if (INFORMACION_DE_LA_TECLA == NULL) {
+        ColocarDatosReg(
+            CapturarTeclaUTF8_Error_Puntero_NULL,
+            0,
+            Especif_CapturarTeclaUTF8
+        );
+        return CapturarTeclaUTF8_Error_Puntero_NULL;
+    }
 
     dinfo.CARACTER_UNICODE[0] = 0;
     dinfo.CARACTER_UNICODE[1] = 0;
@@ -136,7 +207,17 @@ Byte_t CapturarTeclaUTF8(
     dinfo.CARACTER_UNICODE[3] = 0;
     dinfo.BYTES_ESCRITOS = 0;
     dinfo.TIPO_DE_EVENTO = 0;
-    dinfo.Campo_Teclas_modificadoras.HUBO_MODIFICADORES = 0;
+    dinfo.IZQUIERDA_O_DERECHA = 0;
+    dinfo.Campo_Teclas_modificadoras.ALT_DERECHA         = No;
+    dinfo.Campo_Teclas_modificadoras.ALT_IZQUIERDA       = No;
+    dinfo.Campo_Teclas_modificadoras.CTRL_DERECHA        = No;
+    dinfo.Campo_Teclas_modificadoras.CTRL_IZQUIERDA      = No;
+    dinfo.Campo_Teclas_modificadoras.SHIFT               = No;
+    dinfo.Campo_Teclas_modificadoras.NUM_LOCK_ACTIVO     = No;
+    dinfo.Campo_Teclas_modificadoras.MAYUS_ACTIVO        = No;
+    dinfo.Campo_Teclas_modificadoras.SCROLL_LOCK_ACTIVO  = No;
+    dinfo.Campo_Teclas_modificadoras.HUBO_MODIFICADORES  = No;
+ 
 
     DWORD cantidad_leidos = 0;
     HANDLE consola_de_entrada = GetStdHandle(STD_INPUT_HANDLE);
@@ -144,7 +225,11 @@ Byte_t CapturarTeclaUTF8(
         consola_de_entrada == INVALID_HANDLE_VALUE ||
         consola_de_entrada == NULL
     ) {
-        // TODO: COLOCAR GetLastError()
+        ColocarDatosReg(
+            CapturarTeclaUTF8_Error_GetStdHandle_Consola_Salida, 
+            GetLastError(), 
+            Especif_CapturarTeclaUTF8
+        );
         return CapturarTeclaUTF8_Error_GetStdHandle_Consola_Salida;
     }
     INPUT_RECORD evento = {0};
@@ -160,7 +245,11 @@ Byte_t CapturarTeclaUTF8(
                 &cantidad_leidos
             ) == FALSE
         ) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                CapturarTeclaUTF8_Error_ReadConsoleInputW, 
+                GetLastError(), 
+                Especif_CapturarTeclaUTF8
+            );
             return CapturarTeclaUTF8_Error_ReadConsoleInputW;
         } 
 
@@ -270,7 +359,11 @@ Byte_t CapturarTeclaUTF8(
                                 &cantidad_leidos
                             ) == FALSE
                         ) {
-                            // TODO: COLOCAR GetLastError()
+                            ColocarDatosReg(
+                                CapturarTeclaUTF8_Error_Lectura_De_Par_Suplente__ReadConsoleInputW, 
+                                GetLastError(), 
+                                Especif_CapturarTeclaUTF8
+                            );
                             return CapturarTeclaUTF8_Error_Lectura_De_Par_Suplente__ReadConsoleInputW;
                         }
 
@@ -282,12 +375,30 @@ Byte_t CapturarTeclaUTF8(
 
                                 if (par >= 0xdc00 && par <= 0xdfff)
                                     Caracter_UTF16[1] = par;
-                                else
+                                else {
+                                    ColocarDatosReg(
+                                        CapturarTeclaUTF8_Error_Lectura_De_Par_Suplente__Suplente_No_Correspondiente,
+                                        0,
+                                        Especif_CapturarTeclaUTF8
+                                    );
                                     return CapturarTeclaUTF8_Error_Lectura_De_Par_Suplente__Suplente_No_Correspondiente; 
-                            } else
+                                }
+                            } else {
+                                ColocarDatosReg(
+                                    CapturarTeclaUTF8_Error_Lectura_De_Par_Suplente__KeyDown_Falso,
+                                    0,
+                                    Especif_CapturarTeclaUTF8
+                                );
                                 return CapturarTeclaUTF8_Error_Lectura_De_Par_Suplente__KeyDown_Falso;
-                        } else
+                            }
+                        } else {
+                            ColocarDatosReg(
+                                CapturarTeclaUTF8_Error_Lectura_De_Par_Suplente__Sin_KeyEvent,
+                                0,
+                                Especif_CapturarTeclaUTF8
+                            );
                             return CapturarTeclaUTF8_Error_Lectura_De_Par_Suplente__Sin_KeyEvent;
+                        }
                     }
 
                     if (se_necesita_dos_WCHAR == Si) {
@@ -315,7 +426,11 @@ Byte_t CapturarTeclaUTF8(
                     }
 
                     if (cantidad_de_bytes_escritos == 0) {
-                        // TODO: COLOCAR GetLastError()
+                        ColocarDatosReg(
+                                CapturarTeclaUTF8_Error_Escritos_Cero, 
+                                GetLastError(), 
+                                Especif_CapturarTeclaUTF8
+                            );
                         return CapturarTeclaUTF8_Error_Escritos_Cero;
                     }
                     else
@@ -354,6 +469,8 @@ Byte_t CapturarTeclaUTF8(
 
     #undef dtecla
     #undef dinfo
+    ColocarDatosReg(0, 0, Especif_CapturarTeclaUTF8);
+    // si ocurrió un error antes de todo esto, es importante ver rápidamente los registros.
     return 0;
 }
 
@@ -379,31 +496,59 @@ Byte_t CambiarCodigoDePagina(
         case CodPag_UTF8            : CodPag = CP_UTF8;         break;
 
         default:
+            ColocarDatosReg(
+                CambiarCodigoDePagina_Error_Parametro_CodPag_Invalido,
+                0,
+                Especif_CambiarCodigoDePagina
+            );
             return CambiarCodigoDePagina_Error_Parametro_CodPag_Invalido;
     }
 
     if (CONSOLA_A_CAMBIAR == CONSOLA_OUTPUT) {
         if (SetConsoleOutputCP(CodPag) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                CambiarCodigoDePagina_Error_CONSOLA_OUTPUT_SetConsoleOutputCP, 
+                GetLastError(), 
+                Especif_CambiarCodigoDePagina
+            );
             return CambiarCodigoDePagina_Error_CONSOLA_OUTPUT_SetConsoleOutputCP;
         }
     } else if (CONSOLA_A_CAMBIAR == CONSOLA_INPUT) {
         if (SetConsoleCP(CodPag) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                CambiarCodigoDePagina_Error_CONSOLA_INPUT_SetConsoleCP, 
+                GetLastError(), 
+                Especif_CambiarCodigoDePagina
+            );
             return CambiarCodigoDePagina_Error_CONSOLA_INPUT_SetConsoleCP;
         }
     } else if (CONSOLA_A_CAMBIAR == (CONSOLA_OUTPUT | CONSOLA_INPUT)) {
         if (SetConsoleOutputCP(CodPag) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                CambiarCodigoDePagina_Error_CONSOLA_OUTPUT_INPUT_SetConsoleOutputCP, 
+                GetLastError(), 
+                Especif_CambiarCodigoDePagina
+            );
             return CambiarCodigoDePagina_Error_CONSOLA_OUTPUT_INPUT_SetConsoleOutputCP;
         }
         if (SetConsoleCP(CodPag) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                CambiarCodigoDePagina_Error_CONSOLA_OUTPUT_INPUT_SetConsoleCP, 
+                GetLastError(), 
+                Especif_CambiarCodigoDePagina
+            );
             return CambiarCodigoDePagina_Error_CONSOLA_OUTPUT_INPUT_SetConsoleCP;
         }
-    } else
+    } else {
+        ColocarDatosReg(
+            CambiarCodigoDePagina_Error_Parametro_Consola_Invalido,
+            0,
+            Especif_CambiarCodigoDePagina
+        );
         return CambiarCodigoDePagina_Error_Parametro_Consola_Invalido;
+    }
     
+    ColocarDatosReg(0, 0, Especif_CambiarCodigoDePagina);
     return 0;
 }
 
@@ -416,20 +561,33 @@ Byte_t ObtenerCodigoDePagina(
     DATOS_DE_COD_PAG* DATOS
 ) {
     #define dDatos (*DATOS)
-    if (DATOS == NULL)
-        return GENERAL_Error_Puntero_NULL;
+    if (DATOS == NULL) {
+        ColocarDatosReg(
+            ObtenerCodigoDePagina_Error_Parametro_Puntero_NULL, 
+            0, 
+            Especif_ObtenerCodigoDePagina
+        );
+        return ObtenerCodigoDePagina_Error_Parametro_Puntero_NULL;
+    }
 
     UINT CodPag_entrada = GetConsoleCP();
     UINT CodPag_salida = GetConsoleOutputCP();
-    Byte_t retorno = 0;
 
     if (CodPag_entrada == 0) {
-        // TODO: COLOCAR GetLastError()
-        retorno |= ObtenerCodigoDePagina_Error_GetConsoleCP_Entrada;       // 0x02
+        ColocarDatosReg(
+            ObtenerCodigoDePagina_Error_GetConsoleCP_Entrada,
+            GetLastError(),
+            Especif_ObtenerCodigoDePagina
+        );
+        return ObtenerCodigoDePagina_Error_GetConsoleCP_Entrada;       // 0x02
     }
     if (CodPag_salida == 0) {
-        // TODO: COLOCAR GetLastError()
-        retorno |= ObtenerCodigoDePagina_Error_GetConsoleOutputCP_Salida;  // 0x04
+        ColocarDatosReg(
+            ObtenerCodigoDePagina_Error_GetConsoleOutputCP_Salida,
+            GetLastError(),
+            Especif_ObtenerCodigoDePagina
+        );
+        return ObtenerCodigoDePagina_Error_GetConsoleOutputCP_Salida;  // 0x04
     }
 
     switch (CodPag_entrada) {
@@ -442,8 +600,8 @@ Byte_t ObtenerCodigoDePagina(
         case CP_UTF8:       dDatos.COD_PAG_ENTRADA = CodPag_UTF8;            break;
         default:
             dDatos.COD_PAG_ENTRADA = CodPag_INDETERMINADO;
-            retorno |= ObtenerCodigoDePagina_Error_CodPag_Entrada_Indeterminado; // 0x08
-            break;
+            ColocarDatosReg(ObtenerCodigoDePagina_Error_CodPag_Entrada_Indeterminado, 0, Especif_ObtenerCodigoDePagina);
+            return ObtenerCodigoDePagina_Error_CodPag_Entrada_Indeterminado; // 0x08
     }
 
     switch (CodPag_salida) {
@@ -456,12 +614,13 @@ Byte_t ObtenerCodigoDePagina(
         case CP_UTF8:       dDatos.COD_PAG_SALIDA = CodPag_UTF8;            break;
         default:
             dDatos.COD_PAG_SALIDA = CodPag_INDETERMINADO;
-            retorno |= ObtenerCodigoDePagina_Error_CodPag_Salida_Indeterminado; // 0x10
-            break;
+            ColocarDatosReg(ObtenerCodigoDePagina_Error_CodPag_Salida_Indeterminado, 0, Especif_ObtenerCodigoDePagina);
+            return ObtenerCodigoDePagina_Error_CodPag_Salida_Indeterminado; // 0x10
     }
 
     #undef dDatos
-    return retorno;
+    ColocarDatosReg(0, 0, Especif_ObtenerCodigoDePagina);
+    return 0;
 }
 
 
@@ -483,19 +642,31 @@ Byte_t LimpiarConsola(
             Entrada_Estandar == INVALID_HANDLE_VALUE ||
             Entrada_Estandar == NULL
         ) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_GetStdHandle_stdIn,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_GetStdHandle_stdIn;
         }
         {
             DWORD modo = 0;
             if (GetConsoleMode(Entrada_Estandar, &modo) == FALSE) {
-                // TODO: COLOCAR GetLastError()
+                ColocarDatosReg(
+                    LimpiarConsola_Error_stdIn_Sin_Consola,
+                    GetLastError(),
+                    Especif_LimpiarConsola
+                );
                 return LimpiarConsola_Error_stdIn_Sin_Consola;
             }
         }
 
         if (FlushConsoleInputBuffer(Entrada_Estandar) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_FlushConsoleInputBuffer_stdIn,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_FlushConsoleInputBuffer_stdIn;
         }
         
@@ -505,13 +676,21 @@ Byte_t LimpiarConsola(
             Salida_Estandar == INVALID_HANDLE_VALUE ||
             Salida_Estandar == NULL
         ) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_GetStdHandle_stdOut,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_GetStdHandle_stdOut;
         }
         {
             DWORD Modo = 0;
             if (GetConsoleMode(Salida_Estandar, &Modo) == FALSE) {
-                // TODO: COLOCAR GetLastError()
+                ColocarDatosReg(
+                    LimpiarConsola_Error_stdOut_Sin_Consola,
+                    GetLastError(),
+                    Especif_LimpiarConsola
+                );
                 return LimpiarConsola_Error_stdOut_Sin_Consola;
             }
         }
@@ -521,8 +700,12 @@ Byte_t LimpiarConsola(
         COORD inicio = {0, 0};
 
         if (GetConsoleScreenBufferInfo(Salida_Estandar, &informacion_buffer_consola) == FALSE) {
-            // TODO: COLOCAR GetLastError()
-            return LimpiarConsola_Error_GetConsoleScreemBufferInfo_stdOut;
+            ColocarDatosReg(
+                LimpiarConsola_Error_GetConsoleScreenBufferInfo_stdOut,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
+            return LimpiarConsola_Error_GetConsoleScreenBufferInfo_stdOut;
         }
 
         DWORD Area_total = ((DWORD)informacion_buffer_consola.dwSize.Y) * ((DWORD)informacion_buffer_consola.dwSize.X);
@@ -534,7 +717,11 @@ Byte_t LimpiarConsola(
             inicio,
             &cantidad
         ) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_FillConsoleCharacterA_stdOut,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_FillConsoleCharacterA_stdOut;
         }
             
@@ -545,7 +732,11 @@ Byte_t LimpiarConsola(
             inicio,
             &cantidad
         ) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_FillConsoleAttribute_stdOut,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_FillConsoleAttribute_stdOut;
         }
 
@@ -553,7 +744,11 @@ Byte_t LimpiarConsola(
             Salida_Estandar,
             inicio
         ) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_SetCursor_stdOut,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_SetCursor_stdOut;
         }
 
@@ -563,13 +758,21 @@ Byte_t LimpiarConsola(
             Error_Estandar == INVALID_HANDLE_VALUE ||
             Error_Estandar == NULL
         ) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_GetStdHandle_stdErr,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_GetStdHandle_stdErr;
         } 
         {
             DWORD Modo = 0;
             if (GetConsoleMode(Error_Estandar, &Modo) == FALSE) {
-                // TODO: COLOCAR GetLastError()
+                ColocarDatosReg(
+                    LimpiarConsola_Error_stdErr_Sin_Consola,
+                    GetLastError(),
+                    Especif_LimpiarConsola
+                );
                 return LimpiarConsola_Error_stdErr_Sin_Consola;
             }
         }
@@ -579,8 +782,12 @@ Byte_t LimpiarConsola(
         COORD inicio = {0, 0};
 
         if (GetConsoleScreenBufferInfo(Error_Estandar, &informacion_buffer_consola) == FALSE) {
-            // TODO: COLOCAR GetLastError()
-            return LimpiarConsola_Error_GetConsoleScreemBufferInfo_stdErr;
+            ColocarDatosReg(
+                LimpiarConsola_Error_GetConsoleScreenBufferInfo_stdErr,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
+            return LimpiarConsola_Error_GetConsoleScreenBufferInfo_stdErr;
         }
 
         DWORD Area_total = ((DWORD)informacion_buffer_consola.dwSize.Y) * ((DWORD)informacion_buffer_consola.dwSize.X);
@@ -592,7 +799,11 @@ Byte_t LimpiarConsola(
             inicio,
             &cantidad
         ) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_FillConsoleCharacterA_stdErr,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_FillConsoleCharacterA_stdErr;
         }
 
@@ -603,7 +814,11 @@ Byte_t LimpiarConsola(
             inicio,
             &cantidad
         ) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_FillConsoleAttribute_stdErr,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_FillConsoleAttribute_stdErr;
         }
 
@@ -611,13 +826,24 @@ Byte_t LimpiarConsola(
             Error_Estandar,
             inicio
         ) == FALSE) {
-            // TODO: COLOCAR GetLastError()
+            ColocarDatosReg(
+                LimpiarConsola_Error_SetCursor_stdErr,
+                GetLastError(),
+                Especif_LimpiarConsola
+            );
             return LimpiarConsola_Error_SetCursor_stdErr;
         }
 
-    } else return LimpiarConsola_Error_Parametro_Invalido;
+    } else {
+        ColocarDatosReg(
+                LimpiarConsola_Error_Parametro_Invalido,
+                0,
+                Especif_LimpiarConsola
+            );
+        return LimpiarConsola_Error_Parametro_Invalido;
+    }
 
-
+    ColocarDatosReg(0,0,Especif_LimpiarConsola);
     return 0;
 }
 
@@ -632,45 +858,32 @@ Byte_t Entrada(
 
     #define dConfParams (*CONFIGURACIONES_Y_PARAMETROS)
 
-    ///////////configuramos salida y entrada////////
-    UINT entrada_antes;
-    UINT salida_antes;
-    if ((entrada_antes = GetConsoleCP()) == 0) {
-        // TODO: COLOCAR GetLastError()
-        return Entrada_Error_GetConsoleCP;
+    if (CONFIGURACIONES_Y_PARAMETROS == NULL) {
+        ColocarDatosReg(
+            Entrada_Error_Puntero_Estructura_NULL,
+            0,
+            Especif_Entrada
+        );
+        return Entrada_Error_Puntero_Estructura_NULL;
     }
-    if ((salida_antes = GetConsoleOutputCP()) == 0) {
-        // TODO: COLOCAR GetLastError()
-        return Entrada_Error_GetConsoleOutputCP;
-    }
-
-    if (SetConsoleCP(CP_UTF8) == FALSE) {
-        // TODO: COLOCAR GetLastError()
-        SetConsoleCP(entrada_antes);
-        return Entrada_Error_SetConsoleCP;
-    }
-    if (SetConsoleOutputCP(CP_UTF8) == FALSE) {
-        // TODO: COLOCAR GetLastError()
-        SetConsoleCP(entrada_antes);
-        SetConsoleOutputCP(salida_antes);
-        return Entrada_Error_SetConsoleOutputCP;
-    }
-
-    if (CONFIGURACIONES_Y_PARAMETROS == NULL)
-        return GENERAL_Error_Puntero_NULL;
-    /////////////////////////////////////////////////
 
     if (dConfParams._PUNTERO_BUFFER_DE_ENTRADA_ == NULL) {
-        SetConsoleCP(entrada_antes);
-        SetConsoleOutputCP(salida_antes);
+        ColocarDatosReg(
+            Entrada_Error_Puntero_BufferEntrada_NULL,
+            0,
+            Especif_Entrada
+        );
         return Entrada_Error_Puntero_BufferEntrada_NULL;
     }
 
     char* buffer = dConfParams._PUNTERO_BUFFER_DE_ENTRADA_;
 
     if (dConfParams._LONGITUD_DEL_BUFFER_ < 2) {
-        SetConsoleCP(entrada_antes);
-        SetConsoleOutputCP(salida_antes);
+        ColocarDatosReg(
+            Entrada_Error_LongitudBuffer_Menor_A_Dos,
+            0,
+            Especif_Entrada
+        );
         return Entrada_Error_LongitudBuffer_Menor_A_Dos;
     }
 
@@ -708,17 +921,21 @@ Byte_t Entrada(
         ) mostrar_mensaje = Si;
 
         if (mostrar_mensaje) {
-            if (dConfParams.Campo_Configuracion.Campo_Avanzados._LISTA_DE_MENSAJES_ == NULL)
+            if (dConfParams.Campo_Configuracion.Campo_Avanzados._LISTA_DE_MENSAJES_ == NULL) {
                 mostrar_mensaje = No;
-            else
+                goto NO_ANALIZAR_LISTA_DE_MENSAJES_POR_DIRECCION_NULL;
+            } else
                 mensaje_de_usuario = dConfParams.Campo_Configuracion.Campo_Avanzados._LISTA_DE_MENSAJES_;
 
-            // TODO: implementar la verificación de que la lista de mensajes termine con un caracter nulo.
             {
                 size_t longitud_de_listmensaje = dConfParams.Campo_Configuracion.Campo_Avanzados._LONGITUD_DE_LA_LISTA_;
                 if (longitud_de_listmensaje < 2) {
-                    SetConsoleCP(entrada_antes);
-                    SetConsoleOutputCP(salida_antes);
+                    
+                    ColocarDatosReg(
+                        Entrada_Error_Longitud_Lista_Menor_A_Dos,
+                        0,
+                        Especif_Entrada
+                    );
                     return Entrada_Error_Longitud_Lista_Menor_A_Dos;
                 }
                 enum pasos {
@@ -730,13 +947,27 @@ Byte_t Entrada(
                 size_t i = 0;
                 while (i < longitud_de_listmensaje) {
                     if (mensaje_de_usuario[i] == '\0') {
-                        if (mensaje_de_usuario[i+1] == '\0') {
-                            etapa = TERMINADO;
-                            break;
+                        if (i+1 < longitud_de_listmensaje) {
+                            if (mensaje_de_usuario[i+1] == '\0') {
+                                etapa = TERMINADO;
+                                break;
+                            } else if (etapa == NADA) {
+                                ColocarDatosReg(
+                                    Entrada_Error_Lista_Mensajes_Inicio_Con_Nulo,
+                                    0,
+                                    Especif_Entrada
+                                );
+                                return Entrada_Error_Lista_Mensajes_Inicio_Con_Nulo;
+                            }
+                        } else {
+                            ColocarDatosReg(
+                                Entrada_Error_Lista_Mensajes_No_Termina_Con_Nulo,
+                                0,
+                                Especif_Entrada
+                            );
+                            return Entrada_Error_Lista_Mensajes_No_Termina_Con_Nulo;
                         }
-                        else if (etapa == NADA) {
-                            return Entrada_Error_Lista_Mensajes_Inicio_Con_Nulo;
-                        }
+                        
                     } else {
                         etapa = CARACTER;
                     }
@@ -744,10 +975,16 @@ Byte_t Entrada(
                 }
 
                 if (etapa != TERMINADO) {
-                    SetConsoleCP(entrada_antes);
-                    SetConsoleOutputCP(salida_antes);
+                    ColocarDatosReg(
+                        Entrada_Error_Lista_Mensajes_No_Termina_Con_Nulo,
+                        0,
+                        Especif_Entrada
+                    );
                     return Entrada_Error_Lista_Mensajes_No_Termina_Con_Nulo;
                 }
+
+                NO_ANALIZAR_LISTA_DE_MENSAJES_POR_DIRECCION_NULL:
+                    ;
             }
         }
 
@@ -776,8 +1013,12 @@ Byte_t Entrada(
         if (mostrar_indicador) {
             while (1) {
                 if (LimpiarConsola(CONSOLA_OUTPUT) != 0) {
-                    SetConsoleCP(entrada_antes);
-                    SetConsoleOutputCP(salida_antes);
+                    
+                    ColocarDatosReg(
+                        Entrada_Error_LimpiarConsola,
+                        0,
+                        Especif_Entrada
+                    );
                     return Entrada_Error_LimpiarConsola;
                 }
 
@@ -792,8 +1033,12 @@ Byte_t Entrada(
                                 CONSOLA_OUTPUT
                             );
                             if (error_escribir != 0 && error_escribir != Escribir_ErrorNOFATAL_Escritos_No_Iguales) {
-                                SetConsoleCP(entrada_antes);
-                                SetConsoleOutputCP(salida_antes);
+                                
+                                ColocarDatosReg(
+                                    Entrada_Error_Escribir_Lista_De_Mensajes,
+                                    0,
+                                    Especif_Entrada
+                                );
                                 return Entrada_Error_Escribir_Lista_De_Mensajes;
                             }
                         }
@@ -825,15 +1070,23 @@ Byte_t Entrada(
 
                 do {
                     if (CapturarTeclaUTF8(&evento) != 0) {
-                        SetConsoleCP(entrada_antes);
-                        SetConsoleOutputCP(salida_antes);
+                        
+                        ColocarDatosReg(
+                            Entrada_Error_CapturarTeclaUTF8,
+                            0,
+                            Especif_Entrada
+                        );
                         return Entrada_Error_CapturarTeclaUTF8;
                     }
 
                     if (usar_salida_especial) {
                         if (evento.TIPO_DE_EVENTO == metodo) {
-                            SetConsoleCP(entrada_antes);
-                            SetConsoleOutputCP(salida_antes);
+                            
+                            ColocarDatosReg(
+                                Entrada_ErrorNOFATAL_Salida_Por_Tecla_Especial,
+                                0,
+                                Especif_Entrada
+                            );
                             return Entrada_ErrorNOFATAL_Salida_Por_Tecla_Especial;
                         }
                     }
@@ -891,8 +1144,12 @@ Byte_t Entrada(
                             CONSOLA_OUTPUT
                         );
                         if (error_escribir != 0 && error_escribir != Escribir_ErrorNOFATAL_Escritos_No_Iguales) {
-                            SetConsoleCP(entrada_antes);
-                            SetConsoleOutputCP(salida_antes);
+                            
+                            ColocarDatosReg(
+                                Entrada_Error_Escribir_Lista_De_Mensajes,
+                                0,
+                                Especif_Entrada
+                            );
                             return Entrada_Error_Escribir_Lista_De_Mensajes;
                         }
                     }
@@ -917,15 +1174,23 @@ Byte_t Entrada(
 
                 do {
                     if (CapturarTeclaUTF8(&evento) != 0) {
-                        SetConsoleCP(entrada_antes);
-                        SetConsoleOutputCP(salida_antes);
+                        
+                        ColocarDatosReg(
+                            Entrada_Error_CapturarTeclaUTF8,
+                            0,
+                            Especif_Entrada
+                        );
                         return Entrada_Error_CapturarTeclaUTF8;
                     }
 
                     if (usar_salida_especial) {
                         if (evento.TIPO_DE_EVENTO == metodo) {
-                            SetConsoleCP(entrada_antes);
-                            SetConsoleOutputCP(salida_antes);
+                            
+                            ColocarDatosReg(
+                                Entrada_ErrorNOFATAL_Salida_Por_Tecla_Especial,
+                                0,
+                                Especif_Entrada
+                            );
                             return Entrada_ErrorNOFATAL_Salida_Por_Tecla_Especial;
                         }
                     }
@@ -983,8 +1248,12 @@ Byte_t Entrada(
 
             do {
                 if (CapturarTeclaUTF8(&evento) != 0) {
-                    SetConsoleCP(entrada_antes);
-                    SetConsoleOutputCP(salida_antes);
+                    
+                    ColocarDatosReg(
+                        Entrada_Error_CapturarTeclaUTF8,
+                        0,
+                        Especif_Entrada
+                    );
                     return Entrada_Error_CapturarTeclaUTF8;
                 }
             } while (
@@ -1032,22 +1301,13 @@ Byte_t Entrada(
         } 
     } //>>>> >>>> >>>> >>>> aquí termina el ELSE <<<< <<<< <<<< <<<<//
 
-    if (SetConsoleCP(entrada_antes) == FALSE) {
-        // TODO: COLOCAR GetLastError()
-        SetConsoleOutputCP(salida_antes);
-        return Entrada_Error_SetConsoleCP;
-    }
-    if (SetConsoleOutputCP(salida_antes) == FALSE) {
-        // TODO: COLOCAR GetLastError()
-        return Entrada_Error_SetConsoleOutputCP;
-    }
-
     #undef BIT_0
     #undef BIT_1
     #undef BIT_2
     #undef BIT_3
     #undef dConfParams
 
+    ColocarDatosReg(0, 0, Especif_Entrada);
     return 0x00;
 }
 
@@ -1062,8 +1322,14 @@ Byte_t Escribir(
     Sint_t* CANTIDAD_DE_BYTES_ESCRITOS,
     Byte_t  CONSOLA_OUTPUT_O_ERROR
 ) {
-    if (BUFFER_DE_TEXTO_C == NULL)
-        return GENERAL_Error_Puntero_NULL;
+    if (BUFFER_DE_TEXTO_C == NULL) {
+        ColocarDatosReg(
+            Escribir_Error_Puntero_NULL,
+            0,
+            Especif_Escribir
+        );
+        return Escribir_Error_Puntero_NULL;
+    }
 
     Byte_t retorno = 0;
 
@@ -1073,13 +1339,26 @@ Byte_t Escribir(
         consola = GetStdHandle(STD_OUTPUT_HANDLE);
     else if (CONSOLA_OUTPUT_O_ERROR == CONSOLA_ERROR)
         consola = GetStdHandle(STD_ERROR_HANDLE);
-    else
+    else {
+        ColocarDatosReg(
+            Escribir_Error_Param_Invalido,
+            0,
+            Especif_Escribir
+        );
         return Escribir_Error_Param_Invalido;
+    }
 
     if (
         consola == INVALID_HANDLE_VALUE ||
         consola == NULL
-    ) return Escribir_Error_GetStdHandle;
+    ) {
+        ColocarDatosReg(
+            Escribir_Error_GetStdHandle,
+            GetLastError(),
+            Especif_Escribir
+        );
+        return Escribir_Error_GetStdHandle;
+    }
 
     retorno = (Bool_t)WriteFile(
         consola,
@@ -1090,13 +1369,28 @@ Byte_t Escribir(
     );
 
     if (!retorno) {
-        // TODO: COLOCAR GetLastError()
+        ColocarDatosReg(
+            Escribir_Error_WriteFile,
+            GetLastError(),
+            Especif_Escribir
+        );
         retorno = Escribir_Error_WriteFile;
     }
-    else if (escritos != (DWORD)CANTIDAD_DE_BYTES_A_ESCRIBIR)
+    else if (escritos != (DWORD)CANTIDAD_DE_BYTES_A_ESCRIBIR) {
+        ColocarDatosReg(
+            Escribir_ErrorNOFATAL_Escritos_No_Iguales,
+            0,
+            Especif_Escribir
+        );
         retorno = Escribir_ErrorNOFATAL_Escritos_No_Iguales;
-    else
+    } else {
+        ColocarDatosReg(
+            0,
+            0,
+            Especif_Escribir
+        );
         retorno = 0;
+    }
 
     if (CANTIDAD_DE_BYTES_ESCRITOS != NULL)
         *CANTIDAD_DE_BYTES_ESCRITOS += (Sint_t)escritos;
