@@ -1,6 +1,5 @@
 #ifndef DEF_TECLAS_H
-    #define DEF_TECLAS_H "NumCab: 8"
-    #define CAMBIO_DEF_TECLAS 2
+    #define DEF_TECLAS_H "NumCab: 5"
 
     #define IZQUIERDA  0x01
     #define DERECHA    0x02
