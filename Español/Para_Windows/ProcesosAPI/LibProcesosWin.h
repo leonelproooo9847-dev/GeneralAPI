@@ -1,7 +1,6 @@
 // LibProcesosWin.h
 #ifndef LIB_PROCESOS_WIN_H
-    #define LIB_PROCESOS_WIN_H "NumCab: 4"
-    #define CAMBIO_LIB_PROCESOS_WIN 5
+    #define LIB_PROCESOS_WIN_H "NumCab: 9"
 
     #include "../DefErrorWin.h"
     #include "../../DefGeneral.h"
