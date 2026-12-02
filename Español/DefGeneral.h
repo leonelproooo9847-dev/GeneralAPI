@@ -1,7 +1,6 @@
 // DefGeneral.h
 #ifndef DEF_GNRAL_H 
     #define DEF_GNRAL_H "NumCab: 1"
-    #define CAMBIO_DEF_GENERAL 4
 
     #define WINDOWS_32BIT 0x10
     #define WINDOWS_64BIT 0x20
