@@ -1,6 +1,5 @@
 #ifndef DEF_COD_PAG_H
-    #define DEF_COD_PAG_H "NumCab: 6"
-    #define CAMBIO_DEF_COD_PAG 2
+    #define DEF_COD_PAG_H "NumCab: 3"
 
     #define CodPag_ANSI_Predet      0x01
     #define CodPag_OEM_Predet       0x02
