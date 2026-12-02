@@ -1,6 +1,5 @@
 #ifndef API_GENERAL_H
     #define API_GENERAL_H "NumCab: 0"
-    #define CAMBIO_API_GENERAL 2
 
     #include "DefGeneral.h"
     #include "Para_Windows/DefErrorWin.h"
@@ -40,7 +39,8 @@
         void* BUFFER_ORIGEN,
         void* BUFFER_DESTINO,
         size_t LONGITUD_DEL_BUFFER_ORIGEN,
-        size_t LONGITUD_DEL_BUFFER_DESTINO
+        size_t LONGITUD_DEL_BUFFER_DESTINO,
+        Bool_t COMPROBAR_SOLAPAMIENTO_DE_BUFFERS
     );
     Byte_t ComprobarListaDeTexto(
         COMPROBACION_PARAMs* PARAMETROS
