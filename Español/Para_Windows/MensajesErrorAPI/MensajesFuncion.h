@@ -1,8 +1,7 @@
 // MensajesFuncion.h
 
 #ifndef MENSAJES_FUNCION_H
-    #define MENSAJES_FUNCION_H "NumCab: 10"
-    #define CAMBIO_MENSAJES_FUNCION_H 7
+    #define MENSAJES_FUNCION_H "NumCab: 8"
 
     #define MJ_Func1_Err1 "SacarDirectorioActual :\n\tUno o ambos parametros punteros buffer a char es NULL."
     #define MJ_Func1_Err2 "SacarDirectorioActual :\n\tLongitud corta del buffer de resultado."
