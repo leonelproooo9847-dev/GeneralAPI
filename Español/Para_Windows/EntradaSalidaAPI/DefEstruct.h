@@ -1,6 +1,5 @@
 #ifndef DEF_ESTRUCT_H
-    #define DEF_ESTRUCT_H "NumCab: 7"
-    #define CAMBIO_DEF_ESTRUCT 4
+    #define DEF_ESTRUCT_H "NumCab: 4"
 
     #include "../../DefGeneral.h"
 
