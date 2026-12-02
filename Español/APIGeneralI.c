@@ -1,3 +1,4 @@
+
 #include "APIGeneral.h"
 
 Byte_t SacarDirectorioActual(
@@ -60,7 +61,7 @@ Byte_t LimpiarBuffer(
     size_t      CANTIDAD_DE_BYTES
 ) {
     if (ESTRUCTURA == NULL)
-        return GENERAL_Error_Puntero_NULL;
+        return LimpiarBuffer_Error_Puntero_NULL;
 
     size_t i = 0;
     while (i < CANTIDAD_DE_BYTES) {
@@ -97,32 +98,39 @@ Byte_t CopiarBuffer(
     void* BUFFER_ORIGEN,
     void* BUFFER_DESTINO,
     size_t LONGITUD_DEL_BUFFER_ORIGEN,
-    size_t LONGITUD_DEL_BUFFER_DESTINO
+    size_t LONGITUD_DEL_BUFFER_DESTINO,
+    Bool_t COMPROBAR_SOLAPAMIENTO_DE_BUFFERS
 ) {
     if (
         BUFFER_DESTINO == NULL ||
         BUFFER_ORIGEN  == NULL
     ) return CopiarBuffer_Error_Punteros_Buffers_NULLs;
+    
 
     if (
         LONGITUD_DEL_BUFFER_DESTINO == 0 ||
         LONGITUD_DEL_BUFFER_ORIGEN  == 0
     ) return CopiarBuffer_Error_Longitudes_Buffers_Cero;
-
-    if (BUFFER_DESTINO != BUFFER_ORIGEN) {
-        UPTR Origen  = (UPTR)BUFFER_ORIGEN;
-        UPTR Destino = (UPTR)BUFFER_DESTINO;
-        //==========================================================\ 
-        if (Origen > Destino) 
-            if ((Destino + LONGITUD_DEL_BUFFER_DESTINO) > Origen)
-                return CopiarBuffer_Error_Solapamiento_Buffers_Destino_Origen;
-        else
-            if ((Origen + LONGITUD_DEL_BUFFER_ORIGEN) > Destino)
-                return CopiarBuffer_Error_Solapamiento_Buffers_Origen_Destino;
-        //==========================================================/
-    } else return CopiarBuffer_Error_Mismos_Punteros_Origen_Destino;
-
+     
+    if (COMPROBAR_SOLAPAMIENTO_DE_BUFFERS == Si) {
+        if (BUFFER_DESTINO != BUFFER_ORIGEN) {
+            UPTR Origen  = (UPTR)BUFFER_ORIGEN;
+            UPTR Destino = (UPTR)BUFFER_DESTINO;
+            if (Origen > Destino) {
+                if ((Destino + LONGITUD_DEL_BUFFER_DESTINO) > Origen)
+                    return CopiarBuffer_Error_Solapamiento_Buffers_Destino_Origen;
+            }
+            else {
+                if ((Origen + LONGITUD_DEL_BUFFER_ORIGEN) > Destino)
+                    return CopiarBuffer_Error_Solapamiento_Buffers_Origen_Destino;
+            }
+        } else {
+            return CopiarBuffer_Error_Mismos_Punteros_Origen_Destino;
+        }
+    }
+    
     size_t i = 0;
+
     while (
         i < LONGITUD_DEL_BUFFER_DESTINO &&
         i < LONGITUD_DEL_BUFFER_ORIGEN
@@ -157,11 +165,14 @@ Byte_t ComprobarListaDeTexto(
     size_t  longitud_de_datos_ent   = dParams.Campo_datos_de_entrada._LONGITUD_DE_LA_LISTA_;
     size_t* lista_de_sizes          = NULL;
     size_t  cantidad_de_sizes       = 0;
-    Bool_t  Guardar_cantidad        = Si;
+    Bool_t  Guardar_cantidad        = No;
 
-
-    if (dParams.Campo_datos_de_salida._LISTA_DE_SIZEs__GUARDADO_DE_INDICES_ == NULL)
-        Guardar_cantidad = No;
+    if (dParams._GUARDAR_POSICIONES_DE_INICIO_DE_CADENAS_ == Si) {
+        if (dParams.Campo_datos_de_salida._LISTA_DE_SIZEs__GUARDADO_DE_INDICES_ == NULL)
+            Guardar_cantidad = No;
+        else
+            Guardar_cantidad = Si;
+    }
 
     if (Guardar_cantidad) {
         if (dParams.Campo_datos_de_salida._CANTIDAD_DE_SIZEs_ == 0)
