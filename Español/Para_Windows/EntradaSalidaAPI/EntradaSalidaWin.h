@@ -1,6 +1,5 @@
 #ifndef ENTRADA_SALIDA_WIN_H
-    #define ENTRADA_SALIDA_WIN_H "NumCab: 9"
-    #define CAMBIO_ENTRADA_SALIDA_WIN 3
+    #define ENTRADA_SALIDA_WIN_H "NumCab: 6"
 
     // apartado de inclusiones:
     #include "../../DefGeneral.h"
