@@ -1,8 +1,7 @@
 // DefErrorWin.h
 
 #ifndef DEF_ERROR_WIN_H
-    #define DEF_ERROR_WIN_H "NumCab: 3"
-    #define CAMBIO_DEF_ERROR_WIN 10
+    #define DEF_ERROR_WIN_H "NumCab: 2"
 
     // Errores definiciones
     
@@ -170,12 +169,13 @@
     ////////////////////////////////////////////////////////////////////////////
 
     // TerminarProceso(...);
-    //////////////////////////////////////////////////////////////
-    #define TerminarProceso_Error_Parametro_Estructura_Null 0x01 //
-    #define TerminarProceso_Error_TerminateProcess          0x02 //
-    #define TerminarProceso_Error_CerrarManejadorDeProceso  0x03 //
-    #define TerminarProceso_Error_WaitForSingleObject       0x04 //
-    //////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////////////////////////////////
+    #define TerminarProceso_Error_Parametro_Estructura_Null                                     0x01 //
+    #define TerminarProceso_Error_TerminateProcess                                              0x02 //
+    #define TerminarProceso_Error_CerrarManejadorDeProceso                                      0x03 //
+    #define TerminarProceso_Error_WaitForSingleObject                                           0x04 //
+    #define TerminarProceso_ErrorNOFATAL_WaitForSingleObject_Identificador_No_Correspondiente   0x05 //
+    //////////////////////////////////////////////////////////////////////////////////////////////////
 
     // EsperaDeTerminacion(...);
     //
