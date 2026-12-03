@@ -2,12 +2,13 @@
     #define API_GENERAL_H "NumCab: 0"
 
     #include "DefGeneral.h"
-    #include "Para_Windows/DefErrorWin.h"
+    #include "Para_Windows/DefErrorAPI.h"
 
     // estructuras:
     /*----------------------------------------------------------------------------*/
 
     typedef struct {
+        Bool_t _GUARDAR_POSICIONES_DE_INICIO_DE_CADENAS_;
         struct {
             const char* _LISTA_DE_TEXTO_C_;
             size_t  _LONGITUD_DE_LA_LISTA_;
