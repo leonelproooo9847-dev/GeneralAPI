@@ -76,11 +76,11 @@ static void imprimirErr (
 #define Imperr(txt) escribirErr(txt, ((DWORD)(sizeof(txt)-1)))
 
 void ImprimirMensajeDeError(
-    void*  PUNTERO_DE_RETORNO_O_DE_CODIGO_DE_ERROR,
+    void*  PUNTERO__CODIGO_DE_RETORNO,
     Byte_t FUNCION_ESPECIFICA_DEL_ERROR
 ) {
-    #define ptrRet  (PUNTERO_DE_RETORNO_O_DE_CODIGO_DE_ERROR)
-    #define ptrRetDes(TIPO_DESREFERENCIA)   (*((TIPO_DESREFERENCIA*)(PUNTERO_DE_RETORNO_O_DE_CODIGO_DE_ERROR)))
+    #define ptrRet  (PUNTERO__CODIGO_DE_RETORNO)
+    #define ptrRetDes(TIPO_DESREFERENCIA)   (*((TIPO_DESREFERENCIA*)(PUNTERO__CODIGO_DE_RETORNO)))
     #define Especif_Funcion (FUNCION_ESPECIFICA_DEL_ERROR)
 
     Imperr("Error : ");
@@ -88,7 +88,7 @@ void ImprimirMensajeDeError(
     if (FUNCION_ESPECIFICA_DEL_ERROR == 0) {
         imprimirErr(
             "NO_ESPECIFICO : NO_DATOS : %",
-            PUNTERO_DE_RETORNO_O_DE_CODIGO_DE_ERROR
+            PUNTERO__CODIGO_DE_RETORNO
         );
     } else {
         switch (Especif_Funcion) {
@@ -430,7 +430,7 @@ void ImprimirMensajeDeError(
             default:
                 imprimirErr(
                     "NO_ESPECIFICO : NO_DATOS : %",
-                    PUNTERO_DE_RETORNO_O_DE_CODIGO_DE_ERROR
+                    PUNTERO__CODIGO_DE_RETORNO
                 );
             break;
         }
