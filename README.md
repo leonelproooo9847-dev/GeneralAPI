@@ -8,4 +8,7 @@
 > Facilitar el uso de funciones de los sistemas operativos Windows y Linux agregando una capa de abstracción y con implementación y definiciones que hablan por sí mismos.
 
 ### Estado:
-> En proceso...
+> En proceso, pero se varias funciones ya se pueden utilizar perfectamente.
+
+### Lista de tareas:
+| tarea | estado |
