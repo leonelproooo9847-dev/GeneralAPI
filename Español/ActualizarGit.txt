@@ -3,23 +3,24 @@ Archivos                            | Num   |  Tipo     |           Actualizar G
 ImplemWin                           | ----- |  CARPETA  |           No
 ----Para_Windows                    | ----- |  CARPETA  |           No
 -   ----EntradaSalidaAPI            | ----- |  CARPETA  |           No
--   -   --DefCodPag                 | 3     |  Cab      |           No
--   -   --DefEstruct                | 4     |  Cab      |           No
--   -   --DefTeclas                 | 5     |  Cab      |           No
--   -   --EntradaSalidaWin          | 6     |  Cab      |           No
--   -   --EntradaSalidaWinI         | X     |  C        |           No
+-   -   > DefCodPag                 | 3     |  .H       |           No
+-   -   > DefEstruct                | 4     |  .H       |           No
+-   -   > DefTeclas                 | 5     |  .H       |           No
+-   -   > EntradaSalidaWin          | 6     |  .H       |           No
+-   -   > EntradaSalidaWinI         | X     |  .C       |           No
 -   ----ErrorOSAPI                  | ----- |  CARPETA  |           No
--   -   --DefErrorWin               | 10    |  Cab      |           No
+-   -   > DefErrorWin               | 10    |  .H       |           No
 -   ----MensajesErrorAPI            | ----- |  CARPETA  |           No
--   -   --MensajeErrorWin           | 7     |  Cab      |           No
--   -   --MensajeErrorWinI          | X     |  C        |           No
--   -   --MensajesFuncion           | 8     |  Cab      |           No
+-   -   > MensajeErrorWin           | 7     |  .H       |           No
+-   -   > MensajeErrorWinI          | X     |  .C       |           No
+-   -   > MensajesFuncion           | 8     |  .H       |           No
 -   ----ProcesosAPI                 | ----- |  CARPETA  |           No
--   -   --LibProcesosWin            | 9     |  Cab      |           No
--   -   --LibProcesosWinI           | X     |  C        |           No
--   --DefErrorAPI                   | 2     |  Cab      |           No
--   --LibWin                        | X     |  Cab      |           No
---APIGeneral                        | 0     |  Cab      |           No
---APIGeneralI                       | X     |  C        |           No
---DefGeneral                        | 1     |  Cab      |           No
+-   -   > DefInfo                   | 11    |  .H       |           No
+-   -   > LibProcesosWin            | 9     |  .H       |           No
+-   -   > LibProcesosWinI           | X     |  .C       |           No
+-   > DefErrorAPI                   | 2     |  .H       |           No
+-   > LibWin                        | X     |  .H       |           No
+> APIGeneral                        | 0     |  .H       |           No
+> APIGeneralI                       | X     |  .C       |           No
+> DefGeneral                        | 1     |  .H       |           No
 ====================================O=======O===========O=========================
