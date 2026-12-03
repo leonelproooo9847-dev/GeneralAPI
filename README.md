@@ -13,4 +13,7 @@
 ### Lista de tareas:
 | tarea                   |    estado    |
 |-------------------------|--------------|
+| Documentar las funciones | Incompleto-Importante |
 | Agregar funciones de control de consola en EntradaSalidaWin.h | Incompleto |
+| Agregar función complementaria a ImprimirMensajeDeError para mostrar los códigos de error de GetLastError | Incompleto |
+| Ver flujo del programa con todas las funciones utilizadas en un mismo programa | Incompleto |
