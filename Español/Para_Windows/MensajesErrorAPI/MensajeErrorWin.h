@@ -3,15 +3,11 @@
 
     #include "../../DefGeneral.h"
     #include "../DefErrorAPI.h"
+    #include "../ProcesosAPI/DefInfo.h"
     #include "MensajesFuncion.h"
 
     void ImprimirMensajeDeError(
         void*  PUNTERO__CODIGO_DE_RETORNO,
         Byte_t FUNCION_ESPECIFICA_DEL_ERROR
-    );
-    //================================================
-    // TODO: Solo se encuentra la declaración, pero no la implementación
-    void ImprimirMensajeDeErrorOS(
-        ADMIN_ERROR ERROR_DEL_SISTEMA_OPERATIVO
     );
 #endif
