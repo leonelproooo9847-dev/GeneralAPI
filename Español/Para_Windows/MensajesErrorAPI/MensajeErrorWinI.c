@@ -426,6 +426,193 @@ void ImprimirMensajeDeError(
             break;
 
             // TODO: HACER MENSAJES DE ERRORES DE LibProcesosWinI.c
+            //==============================================================
+            // CerrarManejador
+            //==============================================================
+            case Especif_CerrarManejador:
+                Imperr(MJ_Func10_Especif);
+
+                switch (ptrRetDes(Byte_t)) {
+                    case CerrarManejador_Error_CloseHandle:
+                        Imperr(MJ_Func10_Err1);
+                    break;
+
+                    case CerrarManejador_Error_Manejador_Invalido:
+                        Imperr(MJ_Func10_Err2);
+                    break;
+
+                    default:
+                        Imperr("----");
+                    break;
+                }
+            break;
+
+            //==============================================================
+            // CrearProceso
+            //==============================================================
+            case Especif_CrearProceso:
+                Imperr(MJ_Func11_Especif);
+
+                Imperr("Sec Error :\n\t\t");
+                switch (NublarInfo16(ptrRetDes(U16))) {
+                    case CrearProceso_Error_Estructura_Parametros_NULL                  :
+                        Imperr(MJ_Func11_Err1);
+                    break;
+
+                    case CrearProceso_Error_Estructura_Informacion_NULL                 :
+                        Imperr(MJ_Func11_Err2);
+                    break;
+
+                    case CrearProceso_Error_Direccion_NULL                              :
+                        Imperr(MJ_Func11_Err3);
+                    break;
+
+                    case CrearProceso_Error_Configuracion_Parametros_De_Flujos_Invalidos:
+                        Imperr(MJ_Func11_Err4);
+                    break;
+
+                    case CrearProceso_Error_CreateFileA_MANEJADOR_Invalido              :
+                        Imperr(MJ_Func11_Err5);
+                    break;
+
+                    case CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdErr     :
+                    case CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdIn      :
+                    case CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdOut     :
+                        Imperr(MJ_Func11_Err6);
+                    goto _SALTO1;
+
+                    case CrearProceso_Error_GetHandleInformation_stdErr                 :
+                    case CrearProceso_Error_GetHandleInformation_stdIn                  :
+                    case CrearProceso_Error_GetHandleInformation_stdOut                 :
+                        Imperr(MJ_Func11_Err7);
+                    goto _SALTO1;
+
+                    case CrearProceso_Error_DuplicateHandle_stdErr                      :
+                    case CrearProceso_Error_DuplicateHandle_stdIn                       :
+                    case CrearProceso_Error_DuplicateHandle_stdOut                      :
+                        Imperr(MJ_Func11_Err8);
+                    goto _SALTO1;
+
+                    case CrearProceso_Error_stdErr_No_Heredable                         :
+                    case CrearProceso_Error_stdIn_No_Heredable                          :
+                    case CrearProceso_Error_stdOut_No_Heredable                         :
+                        Imperr(MJ_Func11_Err9);
+                        if (NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_stdErr_No_Heredable)
+                            Imperr(MJ_Func11_Err9_Aux1);
+                        if (NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_stdIn_No_Heredable)
+                            Imperr(MJ_Func11_Err9_Aux2);
+                        if (NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_stdOut_No_Heredable)
+                            Imperr(MJ_Func11_Err9_Aux3);
+                    break;
+
+                    _SALTO1:
+                        if (
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdErr ||
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_GetHandleInformation_stdErr ||
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_DuplicateHandle_stdErr
+                        ) {
+                            Imperr("En el flujo error.");
+                        }
+                        if (
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdIn ||
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_GetHandleInformation_stdIn ||
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_DuplicateHandle_stdIn
+                        ) {
+                            Imperr("En el flujo input.");
+                        }
+                        if (
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdOut ||
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_GetHandleInformation_stdOut ||
+                            NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_DuplicateHandle_stdOut
+                        ) {
+                            Imperr("En el flujo output.");
+                        }
+                    break;
+
+                    case CrearProceso_Error_InitializeProcThreadAttributeList_Caso_1    :
+                    case CrearProceso_Error_InitializeProcThreadAttributeList_Caso_2    :
+                    case CrearProceso_Error_InitializeProcThreadAttributeList_Caso_3    :
+                    case CrearProceso_Error_InitializeProcThreadAttributeList_Caso_4    :
+                        Imperr(MJ_Func11_Err10);
+                        if (NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_InitializeProcThreadAttributeList_Caso_1)
+                            Imperr(MJ_Func11_Err10_Aux1);
+                        if (NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_InitializeProcThreadAttributeList_Caso_2)
+                            Imperr(MJ_Func11_Err10_Aux2);
+                        if (NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_InitializeProcThreadAttributeList_Caso_3)
+                            Imperr(MJ_Func11_Err10_Aux3);
+                        if (NublarInfo16(ptrRetDes(U16)) == CrearProceso_Error_InitializeProcThreadAttributeList_Caso_4)
+                            Imperr(MJ_Func11_Err10_Aux4);
+                    break;
+
+                    case CrearProceso_Error_GetProcessHeap                              :
+                        Imperr(MJ_Func11_Err11);
+                    break;
+
+                    case CrearProceso_Error_HeapAlloc                                   :
+                        Imperr(MJ_Func11_Err12);
+                    break;
+
+                    case CrearProceso_Error_UpdateProcThreadAttribute                   :
+                        Imperr(MJ_Func11_Err13);
+                    break;
+
+                    case CrearProceso_Error_CreateProcessA                              :
+                        Imperr(MJ_Func11_Err14);
+                    break;
+
+                    default:
+                        Imperr("----");
+                    break;
+                }
+
+                Imperr("Sec Info :\n\t\t");
+                switch (NublarError16(ptrRetDes(U16))) {
+                    case INFO_CrearProceso__FLUJO_ERROR_NO_HEREDABLE:
+                        Imperr(MJ_Func11_Info1);
+                    break;
+
+                    case INFO_CrearProceso__FLUJO_INPUT_NO_HEREDABLE:    
+                        Imperr(MJ_Func11_Info2);
+                    break;
+
+                    case INFO_CrearProceso__FLUJO_OUTPUT_NO_HEREDABLE:
+                        Imperr(MJ_Func11_Info3);
+                    break;
+
+                    default:
+                        Imperr("----");
+                    break;
+                }
+            break;
+
+            //==============================================================
+            // CerrarManejadoresDeProceso
+            //==============================================================
+            case Especif_CerrarManejadoresDeProceso:
+                Imperr(MJ_Func12_Especif);
+
+                switch (ptrRetDes(Byte_t)) {
+                    case CerrarManejadoresDeProceso_Error_Estructura_Informacion_NULL:
+                        Imperr(MJ_Func12_Err1);
+                    break;
+
+                    case CerrarManejadoresDeProceso_Error_CloseHandle_Proceso:
+                        Imperr(MJ_Func12_Err2);
+                    break;
+
+                    case CerrarManejadoresDeProceso_Error_CloseHandle_Hilo:
+                        Imperr(MJ_Func12_Err3);
+                    break;
+                }
+            break;
+
+            //==============================================================
+            // TerminarProceso
+            //==============================================================
+            case Especif_TerminarProceso:
+                // TODO: Terminar las últimas dos funciones
+            break;
+
 
             default:
                 imprimirErr(
@@ -433,6 +620,8 @@ void ImprimirMensajeDeError(
                     PUNTERO__CODIGO_DE_RETORNO
                 );
             break;
+
+            
         }
     }
 
