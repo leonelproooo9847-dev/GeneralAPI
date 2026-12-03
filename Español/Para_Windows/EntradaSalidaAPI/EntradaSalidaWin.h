@@ -3,7 +3,7 @@
 
     // apartado de inclusiones:
     #include "../../DefGeneral.h"
-    #include "../DefErrorWin.h"
+    #include "../DefErrorAPI.h"
     #include "DefTeclas.h"
     #include "DefEstruct.h"
     #include "DefCodPag.h"
