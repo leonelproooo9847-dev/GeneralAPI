@@ -82,4 +82,53 @@
     #define MJ_Func9_Err4       "Error API windows.h\n\t|       GetStdHandle."
     #define MJ_Func9_Err5       "Error API windows.h\n\t|       WriteFile."
 
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /*IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII_IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII*/
+    /*IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII_IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII*/
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    #define MJ_Func10_Especif   "CerrarManejador :\n\t"
+    #define MJ_Func10_Err1      "Error API windows.h\n\t|       CloseHandle."
+    #define MJ_Func10_Err2      "El parametro de MANEJADOR (de tipo void*) es NULL o contiene un valor invalido."
+
+    #define MJ_Func11_Especif   "CrearProceso :\n\t"
+    #define MJ_Func11_Err1      "El parametro de puntero a PARAMETROS_DEL_PROCESO es NULL."
+    #define MJ_Func11_Err2      "El parametro de puntero a INFORMACION_DEL_PROCESO es NULL."
+    #define MJ_Func11_Err3      "En PARAMETROS_DEL_PROCESO :\n\t\tLa direccion del archivo proporcionado es NULL."
+    #define MJ_Func11_Err4      "En PARAMETROS_DEL_PROCESO :\n\t\tEn Campo_configuracion :\n\t\t\tEn Campo_herencias :\n\t\t\t\tLa configuracion de los flujos forzados son invalidos."
+    #define MJ_Func11_Err5      "Error API windows.h\n\t|       CreateFileA: No se pudo crear el flujo NUL."
+    #define MJ_Func11_Err6      "Error API windows.h\n\t|       GetStdHandle: "
+    #define MJ_Func11_Err7      "Error API windows.h\n\t|       GetHandleInformation: "
+    #define MJ_Func11_Err8      "Error API windows.h\n\t|       DuplicateHandle: "
+    #define MJ_Func11_Err9      "El flujo "
+        #define MJ_Func11_Err9_Aux1 "error no admite herencia."
+        #define MJ_Func11_Err9_Aux2 "input no admite herencia."
+        #define MJ_Func11_Err9_Aux3 "output no admite herencia."
+    #define MJ_Func11_Err10     "Error API windows.h\n\t|       InitializeProcThreadAttributeListn\n\t|     "
+        #define MJ_Func11_Err10_Aux1     "Caso 1: Se esperaba un fallo intencionado de la funcion, pero tuvo exito."
+        #define MJ_Func11_Err10_Aux2     "Caso 2: El fallo que se esperaba no es 'ERROR_INSUFFICIENT_BUFFER'"
+        #define MJ_Func11_Err10_Aux3     "Caso 3: En el fallo intencionado, se esperaba una cantidad de longitud necesario, pero devolvio 0."
+        #define MJ_Func11_Err10_Aux4     "Caso 4: La operacion fallo y no era intencionado."
+    #define MJ_Func11_Err11     "Error API windows.h\n\t|       GetProcessHeap."
+    #define MJ_Func11_Err12     "Error API windows.h\n\t|       HeapAlloc."
+    #define MJ_Func11_Err13     "Error API windows.h\n\t|       UpdateProcThreadAttribute."
+    #define MJ_Func11_Err14     "Error API windows.h\n\t|       CreateProcessA."
+    #define MJ_Func11_Info1     "Se asignó el flujo de error para heredar, pero no lo admite."
+    #define MJ_Func11_Info2     "Se asignó el flujo de input para heredar, pero no lo admite."
+    #define MJ_Func11_Info3     "Se asignó el flujo de output para heredar, pero no lo admite."
+
+    #define MJ_Func12_Especif   "CerrarManejadoresDeProceso :\n\t"
+    #define MJ_Func12_Err1      "El parametro de puntero a INFORMACION_DEL_PROCESO es NULL."
+    #define MJ_Func12_Err2      "Error API windows.h\n\t|       CloseHandle: En el manejador de proceso"
+    #define MJ_Func12_Err3      "Error API windows.h\n\t|       CloseHandle: En el manejador de hilo"
+    
+    #define MJ_Func13_Especif   "TerminarProceso :\n\t"
+    #define MJ_Func13_EspecifNOFATAL "NOFATAL : TerminarProceso :\n\t"
+    #define MJ_Func13_Err1      ""
+    #define MJ_Func13_Err2      ""
+    #define MJ_Func13_Err3      ""
+    #define MJ_Func13_Err4      ""
+    #define MJ_Func13_Err5      ""
 #endif
