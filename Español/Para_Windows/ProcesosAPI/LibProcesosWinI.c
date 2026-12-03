@@ -208,6 +208,7 @@ U16 CrearProceso(
     char* nombre_de_ventana = NULL;
     
     // declaraciones propias:
+    Bool_t CENTRAL__CONFIGURACION_ACTIVA = No;
     Bool_t pos_tam_predeterminado = No;
     Bool_t herencia_de_consola = No;
     Bool_t crear_ventana = No;
@@ -265,7 +266,8 @@ U16 CrearProceso(
     ///////////////////
     ///////////////////
     ///////////////////
-    if (dParams.ACTIVAR_CONFIGURACION == Si) {
+    CENTRAL__CONFIGURACION_ACTIVA =  dParams.ACTIVAR_CONFIGURACION;
+    if (CENTRAL__CONFIGURACION_ACTIVA == Si) {
         
         if (dParams.Campo_configuracion.CREAR_VENTANA == Si) {
             crear_ventana = Si;
@@ -287,7 +289,7 @@ U16 CrearProceso(
             } else
                 nombrar_ventana = No;
             
-        } else {
+        } else if (dParams.Campo_configuracion.PERMITIR_HERENCIA_DE_CONSOLA == Si) {
             if (dParams.Campo_configuracion.PERMITIR_HERENCIA_DE_CONSOLA == Si) {
                 herencia_de_consola = Si;
                 flujo_forzado = dParams.Campo_configuracion.Campo_herencias._BANDERAS__FORZAR_LA_HERENCIA_EN_;
@@ -320,6 +322,8 @@ U16 CrearProceso(
                     terminar = Si;
                 }
             }
+        } else {
+            CENTRAL__CONFIGURACION_ACTIVA = No;
         }
     }
     ///////////////////
@@ -328,7 +332,7 @@ U16 CrearProceso(
 
 
     if (
-        dParams.ACTIVAR_CONFIGURACION == Si && 
+        CENTRAL__CONFIGURACION_ACTIVA == Si && 
         herencia_de_consola == Si && 
         flujo_heredar != 0
     ) {
@@ -349,7 +353,10 @@ U16 CrearProceso(
     }
 
 
-    if (crear_ventana) {
+    if (
+        crear_ventana && 
+        CENTRAL__CONFIGURACION_ACTIVA == Si
+    ) {
         if (nombrar_ventana == Si)
             informacion_1.StartupInfo.lpTitle = nombre_de_ventana;
         
@@ -363,7 +370,9 @@ U16 CrearProceso(
         Heredar = FALSE;
         flags |= CREATE_NEW_CONSOLE;
     } else if (
-        herencia_de_consola == Si && flujo_heredar != 0
+        herencia_de_consola == Si && 
+        flujo_heredar != 0 && 
+        CENTRAL__CONFIGURACION_ACTIVA == Si
     ) {
         informacion_1.StartupInfo.dwFlags |= STARTF_USESTDHANDLES;
         
@@ -678,7 +687,6 @@ U16 CrearProceso(
         }
 
         Creacion_de_lista_de_herencias = Si;
-
     } else {
         informacion_1.StartupInfo.dwFlags = 0;
         Heredar = FALSE;
@@ -719,7 +727,7 @@ U16 CrearProceso(
     }
 
     if (
-        dParams.ACTIVAR_CONFIGURACION == Si && 
+        CENTRAL__CONFIGURACION_ACTIVA == Si && 
         herencia_de_consola == Si && 
         flujo_heredar != 0
     ) limpiar_recursos
@@ -799,6 +807,7 @@ Byte_t CerrarManejadoresDeProceso(
 Byte_t TerminarProceso(
     INFORMACION_DEL_PROCESO* INFO_DEL_PROCESO,
     Uint_t COLOCAR_CODIGO_DE_RETORNO,
+    Bool_t ESPERAR_A_QUE_TERMINE,
     Bool_t CERRAR_MANEJADORES_DEL_PROCESO
 ) {
     #define dInformacion (*INFO_DEL_PROCESO)
@@ -816,29 +825,31 @@ Byte_t TerminarProceso(
         return TerminarProceso_Error_TerminateProcess;
     }
 
-    DWORD CodigoRet = WaitForSingleObject(
-        dInformacion.Campo_manejadores.MANEJADOR_DEL_PROCESO,
-        INFINITE
-    );
+    if (ESPERAR_A_QUE_TERMINE == Si) {
+        DWORD CodigoRet = WaitForSingleObject(
+            dInformacion.Campo_manejadores.MANEJADOR_DEL_PROCESO,
+            INFINITE
+        );
 
-    if (CodigoRet == WAIT_FAILED) {
-        ColocarDatosRegAuto(TerminarProceso_Error_WaitForSingleObject, GetLastError(), Especif_TerminarProceso);
-        return TerminarProceso_Error_WaitForSingleObject;
-    }
-
-    if (CodigoRet == WAIT_OBJECT_0) {
-        if (CERRAR_MANEJADORES_DEL_PROCESO == Si) {
-            Byte_t error = CerrarManejadoresDeProceso(
-                INFO_DEL_PROCESO
-            );
-            if (error != 0) {
-                ColocarDatosRegAuto(TerminarProceso_Error_CerrarManejadorDeProceso, 0, Especif_TerminarProceso);
-                return TerminarProceso_Error_CerrarManejadorDeProceso;
-            }
+        if (CodigoRet == WAIT_FAILED) {
+            ColocarDatosRegAuto(TerminarProceso_Error_WaitForSingleObject, GetLastError(), Especif_TerminarProceso);
+            return TerminarProceso_Error_WaitForSingleObject;
         }
-    } else {
-        ColocarDatosRegAuto(TerminarProceso_ErrorNOFATAL_WaitForSingleObject_Identificador_No_Correspondiente, 0, Especif_TerminarProceso);
-        return TerminarProceso_ErrorNOFATAL_WaitForSingleObject_Identificador_No_Correspondiente;
+
+        if (CodigoRet == WAIT_OBJECT_0) {
+            if (CERRAR_MANEJADORES_DEL_PROCESO == Si) {
+                Byte_t error = CerrarManejadoresDeProceso(
+                    INFO_DEL_PROCESO
+                );
+                if (error != 0) {
+                    ColocarDatosRegAuto(TerminarProceso_Error_CerrarManejadorDeProceso, 0, Especif_TerminarProceso);
+                    return TerminarProceso_Error_CerrarManejadorDeProceso;
+                }
+            }
+        } else {
+            ColocarDatosRegAuto(TerminarProceso_ErrorNOFATAL_WaitForSingleObject_Identificador_No_Correspondiente, 0, Especif_TerminarProceso);
+            return TerminarProceso_ErrorNOFATAL_WaitForSingleObject_Identificador_No_Correspondiente;
+        }
     }
 
     #undef dInformacion
@@ -897,9 +908,6 @@ U16 EsperaDeTerminacion (
     } else if (Codigo == WAIT_TIMEOUT) {
         ColocarDatosRegAuto(INFO_EsperaDeTerminacion__TIEMPO_AGOTADO, 0, Especif_EsperaDeTerminacion);
         return INFO_EsperaDeTerminacion__TIEMPO_AGOTADO;
-    } else if (Codigo == WAIT_ABANDONED) {
-        ColocarDatosRegAuto(INFO_EsperaDeTerminacion__ABANDONO_SIN_LIBERAR_MUTEX, 0, Especif_EsperaDeTerminacion);
-        return INFO_EsperaDeTerminacion__ABANDONO_SIN_LIBERAR_MUTEX;
     } else if (Codigo == WAIT_FAILED) {
         ColocarDatosRegAuto(EsperaDeTerminacion_Error_WaitForSingleObject, GetLastError(), Especif_EsperaDeTerminacion);
         return EsperaDeTerminacion_Error_WaitForSingleObject;
