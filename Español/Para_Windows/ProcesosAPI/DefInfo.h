@@ -7,7 +7,6 @@
 
     #define INFO_EsperaDeTerminacion__PROCESO_TERMINADO             0x0100
     #define INFO_EsperaDeTerminacion__TIEMPO_AGOTADO                0x0200
-    #define INFO_EsperaDeTerminacion__ABANDONO_SIN_LIBERAR_MUTEX    0x0300
 
     #define INFO_CrearProceso__FLUJO_ERROR_NO_HEREDABLE  0x0100
     #define INFO_CrearProceso__FLUJO_INPUT_NO_HEREDABLE  0x0200
