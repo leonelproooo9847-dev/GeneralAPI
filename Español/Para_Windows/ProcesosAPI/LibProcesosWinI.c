@@ -252,11 +252,11 @@ U16 CrearProceso(
 
 
     
-    if (dParams._TEXTP_C__DIRECCION_DEL_EJECUTABLE_ == NULL) {
+    if (dParams._TEXTO_C__DIRECCION_DEL_EJECUTABLE_ == NULL) {
         ColocarDatosRegAuto(CrearProceso_Error_Direccion_NULL, 0, Especif_CrearProceso);
         return CrearProceso_Error_Direccion_NULL;
     } else
-        dir_ejecutable = dParams._TEXTP_C__DIRECCION_DEL_EJECUTABLE_;
+        dir_ejecutable = dParams._TEXTO_C__DIRECCION_DEL_EJECUTABLE_;
     
     if (dParams._PUNTERO_BUFFER_MODIFICABLE__LINEA_DE_COMANDOS_ != NULL)
         linea_de_comandos = dParams._PUNTERO_BUFFER_MODIFICABLE__LINEA_DE_COMANDOS_;
@@ -380,9 +380,9 @@ U16 CrearProceso(
 
             DWORD InfoH = 0;
             if (GetHandleInformation(hError, &InfoH) == FALSE) {
-                ColocarDatosRegAuto(CrearProceso_Error_GetHanldeInformation_stdErr, GetLastError(), Especif_CrearProceso);
+                ColocarDatosRegAuto(CrearProceso_Error_GetHandleInformation_stdErr, GetLastError(), Especif_CrearProceso);
                 CloseHandle(NUL_ARCH);
-                return CrearProceso_Error_GetHanldeInformation_stdErr;
+                return CrearProceso_Error_GetHandleInformation_stdErr;
             }
 
             if (!(InfoH & HANDLE_FLAG_INHERIT)) {
@@ -442,12 +442,12 @@ U16 CrearProceso(
 
             DWORD InfoH = 0;
             if (GetHandleInformation(hInput, &InfoH) == FALSE) {
-                ColocarDatosRegAuto(CrearProceso_Error_GetHanldeInformation_stdIn, GetLastError(), Especif_CrearProceso);
+                ColocarDatosRegAuto(CrearProceso_Error_GetHandleInformation_stdIn, GetLastError(), Especif_CrearProceso);
                 CloseHandle(NUL_ARCH);
                 if (forz_error == Si) {
                     CloseHandle(hErrorDuplicado);
                 }
-                return CrearProceso_Error_GetHanldeInformation_stdIn;
+                return CrearProceso_Error_GetHandleInformation_stdIn;
             }
 
             if (!(InfoH & HANDLE_FLAG_INHERIT)) {
