@@ -2,22 +2,12 @@
 #ifndef LIB_PROCESOS_WIN_H
     #define LIB_PROCESOS_WIN_H "NumCab: 9"
 
+    #include "DefInfo.h"
     #include "../DefErrorAPI.h"
     #include "../../DefGeneral.h"
 
     #define TODAS_LAS_CONSOLAS (CONSOLA_ERROR | CONSOLA_INPUT | CONSOLA_OUTPUT)
     #define INFINITAMENTE ((U32)(0xffffffff))
-
-    #define INFO_EsperaDeTerminacion__PROCESO_TERMINADO             0x0100
-    #define INFO_EsperaDeTerminacion__TIEMPO_AGOTADO                0x0200
-    #define INFO_EsperaDeTerminacion__ABANDONO_SIN_LIBERAR_MUTEX    0x0300
-
-    #define INFO_CrearProceso__FLUJO_ERROR_NO_HEREDABLE  0x0100
-    #define INFO_CrearProceso__FLUJO_INPUT_NO_HEREDABLE  0x0200
-    #define INFO_CrearProceso__FLUJO_OUTPUT_NO_HEREDABLE 0x0400
-
-    #define NublarInfo16(retorno)  (retorno & 0x00ff)
-    #define NublarError16(retorno) (retorno & 0xff00)
 
     //====================================================================
     // estructuras y definiciones de tipos:
@@ -30,7 +20,7 @@
 
 
     typedef struct {
-        char* _TEXTP_C__DIRECCION_DEL_EJECUTABLE_;
+        char* _TEXTO_C__DIRECCION_DEL_EJECUTABLE_;
         char* _PUNTERO_BUFFER_MODIFICABLE__LINEA_DE_COMANDOS_;
         Bool_t ACTIVAR_CONFIGURACION;
         struct {
