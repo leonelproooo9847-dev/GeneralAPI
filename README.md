@@ -12,3 +12,4 @@
 
 ### Lista de tareas:
 | tarea | estado |
+|-------|--------|
