@@ -3,8 +3,9 @@
 
     #include <stddef.h>
     #include "../DefGeneral.h"
-    #include "DefErrorWin.h"
-    #include "Procesos/LibProcesosWin.h"
+    #include "DefErrorAPI.h"
+    // TODO: Agregar las definiciones de errores de la API de windows.
+    #include "ProcesosAPI/LibProcesosWin.h"
     #include "MensajesErrorAPI/MensajeErrorWin.h"
-    #include "Entrada_y_Salida/EntradaSalidaWin.h"
+    #include "EntradaSalidaAPI/EntradaSalidaWin.h"
 #endif // fin
