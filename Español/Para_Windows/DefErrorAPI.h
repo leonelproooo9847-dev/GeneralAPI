@@ -1,7 +1,7 @@
-// DefErrorWin.h
+// DefErrorAPI.h
 
-#ifndef DEF_ERROR_WIN_H
-    #define DEF_ERROR_WIN_H "NumCab: 2"
+#ifndef DEF_ERROR_API_H
+    #define DEF_ERROR_API_H "NumCab: 2"
 
     // Errores definiciones
     
@@ -181,7 +181,6 @@
     //
     #define EsperaDeTerminacion_Error_Parametro_Estructura_NULL                 0x0001 //
     #define EsperaDeTerminacion_Error_GetExitCodeProcess                        0x0002 //
-    #define EsperaDeTerminacion_Error_GetExitCodeProcess_Y_Proceso_Terminado    0x0102 //
     #define EsperaDeTerminacion_Error_WaitForSingleObject                       0x0003 //
     #define EsperaDeTerminacion_Error_WaitForSingleObject_Codigo_Desconocido    0x00ff //
     //
