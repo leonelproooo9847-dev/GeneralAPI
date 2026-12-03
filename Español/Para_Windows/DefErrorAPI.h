@@ -134,11 +134,11 @@
     #define CrearProceso_Error_Configuracion_Parametros_De_Flujos_Invalidos         0x0004 //
     #define CrearProceso_Error_CreateFileA_MANEJADOR_Invalido                       0x0005 //
     #define CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdErr              0x0006 //
-    #define CrearProceso_Error_GetHanldeInformation_stdErr                          0x0007 //
+    #define CrearProceso_Error_GetHandleInformation_stdErr                          0x0007 //
     #define CrearProceso_Error_DuplicateHandle_stdErr                               0x0008 //
     #define CrearProceso_Error_stdErr_No_Heredable                                  0x0009 //
     #define CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdIn               0x000a //
-    #define CrearProceso_Error_GetHanldeInformation_stdIn                           0x000b //
+    #define CrearProceso_Error_GetHandleInformation_stdIn                           0x000b //
     #define CrearProceso_Error_DuplicateHandle_stdIn                                0x000c //
     #define CrearProceso_Error_stdIn_No_Heredable                                   0x000d //
     #define CrearProceso_Error_GetStdHandle_Configurar_Herencia_stdOut              0x000e //
