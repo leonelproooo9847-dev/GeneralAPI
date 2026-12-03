@@ -95,6 +95,7 @@
     Byte_t TerminarProceso(
         INFORMACION_DEL_PROCESO* INFO_DEL_PROCESO,
         Uint_t CODIGO_DE_RETORNO,
+        Bool_t ESPERAR_A_QUE_TERMINE,
         Bool_t CERRAR_MANEJADORES_DEL_PROCESO
     );
     //====================================================================
