@@ -11,5 +11,6 @@
 > En proceso, pero se varias funciones ya se pueden utilizar perfectamente.
 
 ### Lista de tareas:
-| tarea | estado |
-|-------|--------|
+| tarea                   |    estado    |
+|-------------------------|--------------|
+| Agregar funciones de control de consola en EntradaSalidaWin.h | Incompleto |
