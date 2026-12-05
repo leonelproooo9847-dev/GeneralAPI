@@ -20,7 +20,7 @@ ImplemWin                           | ----- |  CARPETA  |           No
 -   -   > LibProcesosWinI           | X     |  .C       |           No
 -   > DefErrorAPI                   | 2     |  .H       |           No
 -   > LibWin                        | X     |  .H       |           No
-> APIGeneral                        | 0     |  .H       |           No
-> APIGeneralI                       | X     |  .C       |           No
 > DefGeneral                        | 1     |  .H       |           No
+> FuncGeneral                       | 0     |  .H       |           No
+> FuncGeneralI                      | X     |  .C       |           No
 ====================================O=======O===========O=========================
