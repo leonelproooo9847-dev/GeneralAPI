@@ -1,5 +1,5 @@
 
-#include "APIGeneral.h"
+#include "FuncGeneral.h"
 
 Byte_t SacarDirectorioActual(
     char*  UBICACION_ACTUAL_DE_ESTE_ARCHIVO_entrada,
