@@ -4,14 +4,21 @@
 #include "MensajesFuncion.h"
 #include <windows.h>
 
-static void escribirErr(
+static void escribirErr (
     const char* _texto_,
-    DWORD cantidad
+    DWORD cantidad,
+    Bool_t S_ERROR 
 ) {
     if (_texto_ == NULL)
         return;
     
-    HANDLE consola = GetStdHandle(STD_ERROR_HANDLE);
+    HANDLE consola = NULL;
+    if (S_ERROR) {
+        consola = GetStdHandle(STD_ERROR_HANDLE);
+    } else {
+        consola = GetStdHandle(STD_OUTPUT_HANDLE);
+    }
+
     if (
         consola == INVALID_HANDLE_VALUE ||
         consola == NULL
@@ -30,7 +37,8 @@ static void escribirErr(
 
 static void imprimirErr (
     const char* _texto_,
-    void* ptr_arg_o_NULL
+    void* ptr_arg_o_NULL,
+    Bool_t ERROR__SI_O_NO
 ) {
     DWORD cantidad = 0;
 
@@ -44,7 +52,7 @@ static void imprimirErr (
 
         if (C == '%') {
             if (ptr_arg_o_NULL == NULL)
-                escribirErr("%", 1);
+                escribirErr("%", 1, ERROR__SI_O_NO);
             else {
                 Byte_t i_ = 11;
                 Uint_t num = *((Uint_t*)(ptr_arg_o_NULL));
@@ -60,11 +68,11 @@ static void imprimirErr (
 
                 while (i_ < 11) {
                     i_++;
-                    escribirErr((const char*)&(num_txt[i]), 1);
+                    escribirErr((const char*)&(num_txt[i_]), 1, ERROR__SI_O_NO);
                 }
             }
         } else {
-            escribirErr((const char*)(&C), 1);
+            escribirErr((const char*)(&C), 1, ERROR__SI_O_NO);
         }
 
         i++;
@@ -73,15 +81,20 @@ static void imprimirErr (
     return;
 }
 
-#define Imperr(txt) escribirErr(txt, ((DWORD)(sizeof(txt)-1)))
+#define Imperr(txt) escribirErr(txt, ((DWORD)(sizeof(txt)-1)), Si)
+#define Impout(txt) escribirErr(txt, ((DWORD)(sizeof(txt)-1)), No)
+
+#define ptrRet  (PUNTERO__CODIGO_DE_RETORNO)
+#define ptrRetDes(TIPO_DESREFERENCIA)   (*((TIPO_DESREFERENCIA*)(PUNTERO__CODIGO_DE_RETORNO)))
+#define Especif_Funcion (FUNCION_ESPECIFICA_DEL_ERROR)
 
 void ImprimirMensajeDeError(
     void*  PUNTERO__CODIGO_DE_RETORNO,
     Byte_t FUNCION_ESPECIFICA_DEL_ERROR
 ) {
-    #define ptrRet  (PUNTERO__CODIGO_DE_RETORNO)
-    #define ptrRetDes(TIPO_DESREFERENCIA)   (*((TIPO_DESREFERENCIA*)(PUNTERO__CODIGO_DE_RETORNO)))
-    #define Especif_Funcion (FUNCION_ESPECIFICA_DEL_ERROR)
+
+    if (PUNTERO__CODIGO_DE_RETORNO == NULL)
+        return;
 
     switch (Especif_Funcion) {
         case Especif_CrearProceso:
@@ -106,7 +119,8 @@ void ImprimirMensajeDeError(
     if (FUNCION_ESPECIFICA_DEL_ERROR == 0) {
         imprimirErr(
             "NO_ESPECIFICO : NO_DATOS : %",
-            PUNTERO__CODIGO_DE_RETORNO
+            PUNTERO__CODIGO_DE_RETORNO,
+            Si
         );
     } else {
         switch (Especif_Funcion) {
@@ -546,7 +560,6 @@ void ImprimirMensajeDeError(
             case Especif_CrearProceso:
                 Imperr(MJ_Func12_Especif);
 
-                Imperr("Sec Error :\n\t\t");
                 switch (NublarInfo16(ptrRetDes(U16))) {
                     case CrearProceso_Error_Estructura_Parametros_NULL                  :
                         Imperr(MJ_Func12_Err1);
@@ -656,33 +669,7 @@ void ImprimirMensajeDeError(
                     default:
                         Imperr("----");
                     break;
-                }
-
-                Imperr("\n\tSec Info :");
-                U16 temp = NublarError16(ptrRetDes(U16));
-                if (temp&INFO_CrearProceso__FLUJO_ERROR_NO_HEREDABLE) {
-                    Imperr("\n\t\t" MJ_Func12_Info1);
-                }
-                if (temp&INFO_CrearProceso__FLUJO_INPUT_NO_HEREDABLE) {
-                    Imperr("\n\t\t" MJ_Func12_Info2);
-                }
-                if (temp&INFO_CrearProceso__FLUJO_OUTPUT_NO_HEREDABLE) {
-                    Imperr("\n\t\t" MJ_Func12_Info3);
-                }
-                if (
-                    !(
-                        temp 
-                        & 
-                        (
-                            INFO_CrearProceso__FLUJO_ERROR_NO_HEREDABLE|
-                            INFO_CrearProceso__FLUJO_INPUT_NO_HEREDABLE|
-                            INFO_CrearProceso__FLUJO_OUTPUT_NO_HEREDABLE
-                        )
-                    )
-                ) {
-                    Imperr("\n\t\t----");
-                }
-                    
+                }   
             break;
 
             //==============================================================
@@ -747,8 +734,6 @@ void ImprimirMensajeDeError(
             //==============================================================
             case Especif_EsperaDeTerminacion:
                 Imperr(MJ_Func15_Especif);
-
-                Imperr("Sec Error :\n\t\t");
                 switch (NublarInfo16(ptrRetDes(U16))) {
                     case EsperaDeTerminacion_Error_Parametro_Estructura_NULL:
                         Imperr(MJ_Func15_Err1);
@@ -770,37 +755,100 @@ void ImprimirMensajeDeError(
                         Imperr("----");
                     break;
                 }
-
-                Imperr("\n\tSec Info :\n\t\t");
-                switch (NublarError16(ptrRetDes(U16))) {
-                    case INFO_EsperaDeTerminacion__PROCESO_TERMINADO:
-                        Imperr(MJ_Func15_Info1);
-                    break;
-
-                    case INFO_EsperaDeTerminacion__TIEMPO_AGOTADO:
-                        Imperr(MJ_Func15_Info2);
-                    break;
-
-                    default:
-                        Imperr("----");
-                    break;
-                }
             break;
-
-
 
             default:
                 imprimirErr(
                     "NO_ESPECIFICO : NO_DATOS : %",
-                    PUNTERO__CODIGO_DE_RETORNO
+                    PUNTERO__CODIGO_DE_RETORNO,
+                    Si
                 );
             break;
-
-            
         }
     }
-
-    #undef ptrRet
-    #undef ptrRetDes
-    #undef Especif_Funcion
 }
+
+void ImprimirMensajeInfo(
+    void*  PUNTERO__CODIGO_DE_RETORNO,
+    Byte_t FUNCION_ESPECIFICA_DEL_ERROR,
+    char* TEXTO_C__TABULACIONES_INICIALES_O_NULL
+) {
+    #define Tabs TEXTO_C__TABULACIONES_INICIALES_O_NULL
+    if (PUNTERO__CODIGO_DE_RETORNO == NULL) return;
+
+    if (Tabs != NULL)
+        imprimirErr(Tabs, NULL, No);
+    Impout("INFO : ");
+
+    switch (Especif_Funcion) {
+        case Especif_CrearProceso:
+            Impout(MJI_Func1_Especif);
+            if (NublarError16(ptrRetDes(U16)) & INFO_CrearProceso__FLUJO_ERROR_NO_HEREDABLE) {
+                Impout("\n");
+                if (Tabs != NULL)
+                    imprimirErr(Tabs, NULL, No);
+                Impout("\t" MJI_Func1_Info1);
+            }
+            if (NublarError16(ptrRetDes(U16)) & INFO_CrearProceso__FLUJO_INPUT_NO_HEREDABLE) {
+                Impout("\n");
+                if (Tabs != NULL)
+                    imprimirErr(Tabs, NULL, No);
+                Impout("\t" MJI_Func1_Info2);
+            }
+            if (NublarError16(ptrRetDes(U16)) & INFO_CrearProceso__FLUJO_OUTPUT_NO_HEREDABLE) {
+                Impout("\n");
+                if (Tabs != NULL)
+                    imprimirErr(Tabs, NULL, No);
+                Impout("\t" MJI_Func1_Info3);
+            }
+            if (
+                !(
+                    NublarError16(ptrRetDes(U16))
+                    & 
+                    (
+                        INFO_CrearProceso__FLUJO_ERROR_NO_HEREDABLE|
+                        INFO_CrearProceso__FLUJO_INPUT_NO_HEREDABLE|
+                        INFO_CrearProceso__FLUJO_OUTPUT_NO_HEREDABLE
+                    )
+                )
+            ) {
+                Impout("\n");
+                if (Tabs != NULL)
+                    imprimirErr(Tabs, NULL, No);
+                Impout("\tNO_DATOS");
+            }
+        break;
+
+        case Especif_EsperaDeTerminacion:
+            Impout(MJI_Func2_Especif "\n\t");
+            switch (NublarError16(ptrRetDes(U16))) {
+                case INFO_EsperaDeTerminacion__PROCESO_TERMINADO:
+                    if (Tabs != NULL)
+                        imprimirErr(Tabs, NULL, No);
+                    Impout(MJI_Func2_Info1);
+                break;
+                case INFO_EsperaDeTerminacion__TIEMPO_AGOTADO:
+                    if (Tabs != NULL)
+                        imprimirErr(Tabs, NULL, No);
+                    Impout(MJI_Func2_Info2);
+                break;
+                default:
+                    if (Tabs != NULL)
+                        imprimirErr(Tabs, NULL, No);
+                    Impout("NO_DATOS");
+                break;
+            }
+        break;
+
+        default:
+            Impout("NO_ESPECIFICO :");
+        break;
+    }
+
+}
+
+#undef ptrRet
+#undef ptrRetDes
+#undef Especif_Funcion
+#undef Imperr
+#undef Impout
