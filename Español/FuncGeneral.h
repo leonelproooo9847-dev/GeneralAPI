@@ -1,5 +1,5 @@
-#ifndef API_GENERAL_H
-    #define API_GENERAL_H "NumCab: 0"
+#ifndef FUNC_GENERAL_H
+    #define FUNC_GENERAL_H "NumCab: 0"
 
     #include "DefGeneral.h"
     #include "Para_Windows/DefErrorAPI.h"
