@@ -6,13 +6,14 @@
     #include "../ProcesosAPI/DefInfo.h"
 
     void ImprimirMensajeDeError(
-        void*  PUNTERO__CODIGO_DE_RETORNO,
-        Byte_t FUNCION_ESPECIFICA_DEL_ERROR
+        void*   PUNTERO__CODIGO_DE_RETORNO,
+        U8      FUNCION_ESPECIFICA_DEL_ERROR,
+        U32     NUMERO_DE_TABULACIONES_INICIALES
     );
 
     void ImprimirMensajeInfo(
-        void*  PUNTERO__CODIGO_DE_RETORNO,
-        Byte_t FUNCION_ESPECIFICA_DEL_ERROR,
-        char* TEXTO_C__TABULACIONES_INICIALES_O_NULL
+        void*   PUNTERO__CODIGO_DE_RETORNO,
+        U8      FUNCION_ESPECIFICA_DEL_ERROR,
+        U32     NUMERO_DE_TABULACIONES_INICIALES
     );
 #endif
