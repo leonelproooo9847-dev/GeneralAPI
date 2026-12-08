@@ -57,15 +57,15 @@ Byte_t SacarDirectorioActual(
 
 
 Byte_t LimpiarBuffer(
-    Byte_t*     ESTRUCTURA,
-    size_t      CANTIDAD_DE_BYTES
+    Byte_t* BUFFER,
+    size_t  LONGITUD_DE_BUFFER
 ) {
-    if (ESTRUCTURA == NULL)
+    if (BUFFER == NULL)
         return LimpiarBuffer_Error_Puntero_NULL;
 
     size_t i = 0;
-    while (i < CANTIDAD_DE_BYTES) {
-        ESTRUCTURA[i] = 0x00;
+    while (i < LONGITUD_DE_BUFFER) {
+        BUFFER[i] = 0x00;
         i++;
     }
 
@@ -94,7 +94,7 @@ Byte_t TipoReprDeSignos() {
 /*----------------------------------------------------------------------------*/
 
 
-Byte_t CopiarBuffer(
+Byte_t CopiarBuffers(
     void* BUFFER_ORIGEN,
     void* BUFFER_DESTINO,
     size_t LONGITUD_DEL_BUFFER_ORIGEN,
@@ -104,13 +104,13 @@ Byte_t CopiarBuffer(
     if (
         BUFFER_DESTINO == NULL ||
         BUFFER_ORIGEN  == NULL
-    ) return CopiarBuffer_Error_Punteros_Buffers_NULLs;
+    ) return CopiarBuffers_Error_Punteros_Buffers_NULLs;
     
 
     if (
         LONGITUD_DEL_BUFFER_DESTINO == 0 ||
         LONGITUD_DEL_BUFFER_ORIGEN  == 0
-    ) return CopiarBuffer_Error_Longitudes_Buffers_Cero;
+    ) return CopiarBuffers_Error_Longitudes_Buffers_Cero;
      
     if (COMPROBAR_SOLAPAMIENTO_DE_BUFFERS == Si) {
         if (BUFFER_DESTINO != BUFFER_ORIGEN) {
@@ -118,14 +118,14 @@ Byte_t CopiarBuffer(
             UPTR Destino = (UPTR)BUFFER_DESTINO;
             if (Origen > Destino) {
                 if ((Destino + LONGITUD_DEL_BUFFER_DESTINO) > Origen)
-                    return CopiarBuffer_Error_Solapamiento_Buffers_Destino_Origen;
+                    return CopiarBuffers_Error_Solapamiento_Buffers_Destino_Origen;
             }
             else {
                 if ((Origen + LONGITUD_DEL_BUFFER_ORIGEN) > Destino)
-                    return CopiarBuffer_Error_Solapamiento_Buffers_Origen_Destino;
+                    return CopiarBuffers_Error_Solapamiento_Buffers_Origen_Destino;
             }
         } else {
-            return CopiarBuffer_Error_Mismos_Punteros_Origen_Destino;
+            return CopiarBuffers_Error_Mismos_Punteros_Origen_Destino;
         }
     }
     
@@ -240,3 +240,5 @@ Byte_t ComprobarListaDeTexto(
 
     return 0;
 }
+
+#undef dParams
