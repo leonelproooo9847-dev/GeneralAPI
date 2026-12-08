@@ -23,11 +23,11 @@
 
     // CopiarBuffer(...);
     //////////////////////////////////////////////////////////////////////
-    #define CopiarBuffer_Error_Punteros_Buffers_NULLs               0x01 //
-    #define CopiarBuffer_Error_Longitudes_Buffers_Cero              0x02 //
-    #define CopiarBuffer_Error_Solapamiento_Buffers_Destino_Origen  0x03 //
-    #define CopiarBuffer_Error_Solapamiento_Buffers_Origen_Destino  0x04 //
-    #define CopiarBuffer_Error_Mismos_Punteros_Origen_Destino       0x05 //
+    #define CopiarBuffers_Error_Punteros_Buffers_NULLs               0x01 //
+    #define CopiarBuffers_Error_Longitudes_Buffers_Cero              0x02 //
+    #define CopiarBuffers_Error_Solapamiento_Buffers_Destino_Origen  0x03 //
+    #define CopiarBuffers_Error_Solapamiento_Buffers_Origen_Destino  0x04 //
+    #define CopiarBuffers_Error_Mismos_Punteros_Origen_Destino       0x05 //
     //////////////////////////////////////////////////////////////////////
 
     // ComprobarListaDeTexto(...);
