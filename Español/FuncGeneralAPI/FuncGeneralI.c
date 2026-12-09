@@ -241,4 +241,44 @@ Byte_t ComprobarListaDeTexto(
     return 0;
 }
 
+
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+
+
+U16 CompararBuffers(
+    void* BUFFER_A,
+    void* BUFFER_B,
+    size_t LONGITUD_DEL_BUFFER_A,
+    size_t LONGITUD_DEL_BUFFER_B,
+    Bool_t LA_LONGITUD_DETERMINA_EL_RESULTADO
+) {
+
+    if (BUFFER_A == NULL || BUFFER_B == NULL) return CompararBuffers_Error_Punteros_Buffers_NULL;
+    if (
+        LONGITUD_DEL_BUFFER_A == 0 ||
+        LONGITUD_DEL_BUFFER_B == 0
+    ) return CompararBuffers_Error_Longitudes_Ceros;
+    Bool_t Diferencia = No;
+    size_t i = 0;
+
+    if (LA_LONGITUD_DETERMINA_EL_RESULTADO == Si) {
+        if (LONGITUD_DEL_BUFFER_A != LONGITUD_DEL_BUFFER_B)
+            return INFO_CompararBuffers__SiDiferencia2;
+    }
+
+    while (i < LONGITUD_DEL_BUFFER_A && i < LONGITUD_DEL_BUFFER_B) {
+        if (((U8*)BUFFER_A)[i] != ((U8*)BUFFER_B)[i]) {
+            Diferencia = Si;
+            break;
+        }
+        i++;
+    }
+ 
+    if (Diferencia)
+        return INFO_CompararBuffers__SiDiferencia1;
+    
+    return INFO_CompararBuffers__NoDiferencia;
+}
+
 #undef dParams
