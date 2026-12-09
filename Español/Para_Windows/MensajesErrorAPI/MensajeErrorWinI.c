@@ -177,23 +177,23 @@ void ImprimirMensajeDeError(
                 NumTabsLog
                 switch (ptrRetDes(Byte_t)) {
 
-                    case CopiarBuffer_Error_Punteros_Buffers_NULLs:
+                    case CopiarBuffers_Error_Punteros_Buffers_NULLs:
                         Imperr(MJ_Func3_Err1);
                     break;
 
-                    case CopiarBuffer_Error_Longitudes_Buffers_Cero:
+                    case CopiarBuffers_Error_Longitudes_Buffers_Cero:
                         Imperr(MJ_Func3_Err2);
                     break;
 
-                    case CopiarBuffer_Error_Solapamiento_Buffers_Destino_Origen:
+                    case CopiarBuffers_Error_Solapamiento_Buffers_Destino_Origen:
                         Imperr(MJ_Func3_Err3);
                     break;
 
-                    case CopiarBuffer_Error_Solapamiento_Buffers_Origen_Destino:
+                    case CopiarBuffers_Error_Solapamiento_Buffers_Origen_Destino:
                         Imperr(MJ_Func3_Err4);
                     break;
 
-                    case CopiarBuffer_Error_Mismos_Punteros_Origen_Destino:
+                    case CopiarBuffers_Error_Mismos_Punteros_Origen_Destino:
                         Imperr(MJ_Func3_Err5);
                     break;
 
