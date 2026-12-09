@@ -1,15 +1,19 @@
 #ifndef API_GENERAL_H
     #define API_GENERAL_H "NumCab: 0"
 
-    #include "DefGeneral.h"
-    #include "Para_Windows/DefErrorAPI.h"
+    #include "../DefGeneral.h"
+    #include "../Para_Windows/DefErrorAPI.h"
+    #include "DefInfoFuncGeneral.h"
 
-    #define TIPO_8bit   0x01
-    #define TIPO_16bit  0x02
-    #define TIPO_32bit  0x04
+    #define TIPO_8bit   8
+    #define TIPO_16bit  16
+    #define TIPO_32bit  32
     #ifdef TIPO64_DEFINIDO
-        #define TIPO_64bit 0x08
+        #define TIPO_64bit 64
     #endif
+
+    #define FORMA_1__Longitud_No_Rigida_Al_Resultado 1
+    #define FORMA_1__Longitud_Rigida_Al_Resultado 2
 
     #define UNIDAD_DE_BYTE      8
     #define UNIDAD_DE_NIBBLE    4
@@ -56,30 +60,25 @@
         Bool_t COMPROBAR_SOLAPAMIENTO_DE_BUFFERS
         // no permite representacion: representacion regida a Byte_t
     );
+    //=========================================================================
     Byte_t ComprobarListaDeTexto(
         COMPROBACION_PARAMs* PARAMETROS
     );
-    // TODO: Apartir de aquí, estas funciones no tienen implementaciones.
     //=========================================================================
-    Byte_t CompararBuffers(
+    U16 CompararBuffers(
         void* BUFFER_A,
         void* BUFFER_B,
         size_t LONGITUD_DEL_BUFFER_A,
         size_t LONGITUD_DEL_BUFFER_B,
-        U8 TIPO_DE_REPRESENTACION_DE_BUFFER
+        Bool_t LA_LONGITUD_DETERMINA_EL_RESULTADO
+        // no permite representacion: representacion regida a Byte_t
     );
+    // TODO: Apartir de aquí, estas funciones no tienen implementaciones.
     //=========================================================================
     Byte_t InvertirBuffer(
         Byte_t* BUFFER,
         size_t LONGITUD_DE_BUFFER,
         U8 UNIDAD__DE_BYTE_HACIA_BIT // permite byte, nibble, 2bit o bit
-        /* diferencia:
-            a unidad de
-                byte:       0x2b2c -> 0x2c2b
-                nibble:     0x2b2c -> 0xc2b2
-                dibit:      0x2b2c -> 0x34e4
-                bit:        0x2b2c -> 0x34d4
-        */
     );
     //=========================================================================
     Byte_t BuscarEnBuffer(
@@ -96,9 +95,10 @@
     Byte_t DesplazarBuffer(
         Byte_t* BUFFER,
         size_t LONGITUD_DE_BUFFER,
-        size_t CANTIDAD_DE_POSICIONES,
-        Bool_t HACIA_LA_IZQUIERDA,  // "Si" para la izquierda, "No" para la derecha
-        Bool_t A_UNIDAD_DE_BYTE     // "Si" para unidad de byte, "No" para unidad de bit
+        size_t CANTIDAD_DE_DESPLAZAMIENTO,
+        Bool_t HACIA_LA_IZQUIERDA,      // "Si" para la izquierda, "No" para la derecha
+        Bool_t A_UNIDAD_DE_BYTE,        // "Si" para unidad de byte, "No" para unidad de bit
+        Bool_t DESPLAZAMIENTO_CIRCULAR  // "Si" para permitirlo, "No" para denegarlo (bruh, obvio)
     );
     //=========================================================================
     Byte_t ConcatenarBuffers(
@@ -130,7 +130,7 @@
         // no permite representacion: representacion regida a Byte_t
     );
     //=========================================================================
-    Byte_t ConvertirTextoYNumero(
+    Byte_t TextoNumeroConversion(
         double NUMERO,
         char* TEXTO_C,
         Bool_t ES_ENTERO,           // "Si" para entero, "No" para float
@@ -143,7 +143,7 @@
         U8 TIPO_DE_REPRESENTACION_DE_TEXTO
     );
     //=========================================================================
-    Byte_t MinusMayusConversion(
+    Byte_t TextoMinusMayusConversion(
         char* TEXTO_C,
         Bool_t CONVERSION_A_MAYUSCULAS // "Si" para mayúsculas, "No" para mínusculas
     );
