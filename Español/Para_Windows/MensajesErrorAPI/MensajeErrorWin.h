@@ -4,6 +4,7 @@
     #include "../../DefGeneral.h"
     #include "../DefErrorAPI.h"
     #include "../ProcesosAPI/DefInfo.h"
+    #include "../../FuncGeneralAPI/DefInfoFuncGeneral.h"
 
     void ImprimirMensajeDeError(
         void*   PUNTERO__CODIGO_DE_RETORNO,
