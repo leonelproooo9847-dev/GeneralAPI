@@ -43,9 +43,17 @@
     #define ComprobarListaDeTexto_Error_Lista_Sizes_Insuficientes           0x09 //
     //////////////////////////////////////////////////////////////////////////////
 
-    //|======================================================================|//
-    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
-    //|======================================================================|//
+    // CompararBuffers(...);
+    ////////////////////////////////////////////////////////////////
+    #define CompararBuffers_Error_Punteros_Buffers_NULL     0x0001 //
+    #define CompararBuffers_Error_Longitudes_Ceros          0x0002 //
+    ////////////////////////////////////////////////////////////////
+
+    //|============================================================================================================================================|//
+    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
+    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
+    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
+    //|============================================================================================================================================|//
     
     // CapturarTeclaUTF8(...);
     ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -122,9 +130,11 @@
     #define Escribir_Error_WriteFile                                0x04 //
     //////////////////////////////////////////////////////////////////////
 
-    //|======================================================================|//
-    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
-    //|======================================================================|//
+    //|============================================================================================================================================|//
+    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
+    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
+    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
+    //|============================================================================================================================================|//
 
     // CrearProceso(...);
     ////////////////////////////////////////////////////////////////////////////////////////
@@ -178,14 +188,16 @@
     //////////////////////////////////////////////////////////////////////////////////////////////////
 
     // EsperaDeTerminacion(...);
-    //
+    ////////////////////////////////////////////////////////////////////////////////////
     #define EsperaDeTerminacion_Error_Parametro_Estructura_NULL                 0x0001 //
     #define EsperaDeTerminacion_Error_GetExitCodeProcess                        0x0002 //
     #define EsperaDeTerminacion_Error_WaitForSingleObject                       0x0003 //
     #define EsperaDeTerminacion_Error_WaitForSingleObject_Codigo_Desconocido    0x00ff //
-    //
+    ////////////////////////////////////////////////////////////////////////////////////
 
-    //=========================================================================
+    //|======================================================================|//
+    //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
+    //|======================================================================|//
 
     // funciones especificas:
     //=========================================================================
@@ -193,16 +205,17 @@
     #define Especif_LimpiarBuffer               0x02
     #define Especif_CopiarBuffer                0x03
     #define Especif_ComprobarListaDeTexto       0x04
-    #define Especif_CapturarTeclaUTF8           0x05
-    #define Especif_CambiarCodigoDePagina       0x06
-    #define Especif_ObtenerCodigoDePagina       0x07
-    #define Especif_LimpiarConsola              0x08
-    #define Especif_Entrada                     0x09
-    #define Especif_Escribir                    0x0A
-    #define Especif_CrearProceso                0x0B
-    #define Especif_CerrarManejador             0x0C
-    #define Especif_CerrarManejadoresDeProceso  0x0D
-    #define Especif_TerminarProceso             0x0E
-    #define Especif_EsperaDeTerminacion         0x0F
+    #define Especif_CompararBuffers             0x05
+    #define Especif_CapturarTeclaUTF8           0x06
+    #define Especif_CambiarCodigoDePagina       0x07
+    #define Especif_ObtenerCodigoDePagina       0x08
+    #define Especif_LimpiarConsola              0x09
+    #define Especif_Entrada                     0x0A
+    #define Especif_Escribir                    0x0B
+    #define Especif_CrearProceso                0x0C
+    #define Especif_CerrarManejador             0x0D
+    #define Especif_CerrarManejadoresDeProceso  0x0E
+    #define Especif_TerminarProceso             0x0F
+    #define Especif_EsperaDeTerminacion         0x10
 
 #endif
