@@ -35,6 +35,10 @@
     #define MJ_Func4_Err7       "\tEn el Campo_datos_de_salida :\n"
     #define MJ_Func4_Err7_1     "\t\tHay menos Size_t que cantidad de elementos en la lista."
 
+    #define MJ_Func16_Especif   "CompararBuffers :\n"
+    #define MJ_Func16_Err1      "\tUno o ambos punteros void* a Buffer es NULL."
+    #define MJ_Func16_Err2      "\tUno o ambas longitudes es cero."
+
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /*IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII_IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII*/
@@ -219,11 +223,15 @@
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    #define MJI_Func1_Especif   "CrearProceso :"
-    #define MJI_Func1_Info1     "Se asigno el flujo de error para heredar, pero no lo admite."
-    #define MJI_Func1_Info2     "Se asigno el flujo de input para heredar, pero no lo admite."
-    #define MJI_Func1_Info3     "Se asigno el flujo de output para heredar, pero no lo admite."
-    #define MJI_Func2_Especif   "EsperaDeTerminacion :"
-    #define MJI_Func2_Info1     "El proceso ha terminado."
-    #define MJI_Func2_Info2     "Tiempo de espera agotado."
+    #define MJI_Func16_Especif  "CompararBuffers :"
+    #define MJI_Func16_Info1    "Hay diferencias entre los buffers."
+    #define MJI_Func16_Info2    "Hay diferencia de longitud."
+    #define MJI_Func16_Info3    "No hay diferencia detectada."
+    #define MJI_Func12_Especif  "CrearProceso :"
+    #define MJI_Func12_Info1    "Se asigno el flujo de error para heredar, pero no lo admite."
+    #define MJI_Func12_Info2    "Se asigno el flujo de input para heredar, pero no lo admite."
+    #define MJI_Func12_Info3    "Se asigno el flujo de output para heredar, pero no lo admite."
+    #define MJI_Func15_Especif  "EsperaDeTerminacion :"
+    #define MJI_Func15_Info1    "El proceso ha terminado."
+    #define MJI_Func15_Info2    "Tiempo de espera agotado."
 #endif
