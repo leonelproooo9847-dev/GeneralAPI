@@ -1,6 +1,10 @@
 Archivos                            | Num   |  Tipo     |           Actualizar Git
 ====================================O=======O===========O=========================
 ImplemWin                           | ----- |  CARPETA  |           No
+----FuncGeneralAPI                  | ----- |  CARPETA  |           No
+-   > DefInfoFuncGeneral            | 12    |  .H       |           No
+-   > FuncGeneral                   | 0     |  .H       |           No
+-   > FuncGeneralI                  | X     |  .C       |           No
 ----Para_Windows                    | ----- |  CARPETA  |           No
 -   ----EntradaSalidaAPI            | ----- |  CARPETA  |           No
 -   -   > DefCodPag                 | 3     |  .H       |           No
@@ -21,6 +25,5 @@ ImplemWin                           | ----- |  CARPETA  |           No
 -   > DefErrorAPI                   | 2     |  .H       |           No
 -   > LibWin                        | X     |  .H       |           No
 > DefGeneral                        | 1     |  .H       |           No
-> FuncGeneral                       | 0     |  .H       |           No
-> FuncGeneralI                      | X     |  .C       |           No
+> ActualizarGit                     | ----- |  .txt     |           No
 ====================================O=======O===========O=========================
