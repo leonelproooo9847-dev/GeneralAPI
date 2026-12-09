@@ -4,8 +4,8 @@
     #include <stddef.h>
     #include <stdint.h>
     #include "../DefGeneral.h"
-    #include "../FuncGeneral.h"
     #include "DefErrorAPI.h"
+    #include "../FuncGeneralAPI/FuncGeneral.h"
     #include "ErrorOSAPI/DefErrorWin.h"
     #include "ProcesosAPI/LibProcesosWin.h"
     #include "MensajesErrorAPI/MensajeErrorWin.h"
