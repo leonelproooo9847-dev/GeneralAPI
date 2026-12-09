@@ -267,6 +267,22 @@ void ImprimirMensajeDeError(
             break;
 
             //==============================================================
+            // CompararBuffers
+            //==============================================================
+            case Especif_CompararBuffers:
+                Imperr(MJ_Func16_Especif);
+                NumTabsLog
+                switch (NublarInfo16(ptrRetDes(U16))) {
+                    case CompararBuffers_Error_Punteros_Buffers_NULL:
+                        Imperr(MJ_Func16_Err1);
+                    break;
+                    case CompararBuffers_Error_Longitudes_Ceros:
+                        Imperr(MJ_Func16_Err2);
+                    break;
+                }
+            break;
+
+            //==============================================================
             // CapturarTeclaUTF8
             //==============================================================
             case Especif_CapturarTeclaUTF8:
@@ -944,22 +960,42 @@ void ImprimirMensajeInfo(
     Impout("INFO : ");
 
     switch (Especif_Funcion) {
+        case Especif_CompararBuffers:
+            Impout(MJI_Func16_Especif "\n");
+            NumTabsLog
+
+            switch (NublarError16(ptrRetDes(U16))) {
+                case INFO_CompararBuffers__SiDiferencia1:
+                    Impout(MJI_Func16_Info1);
+                break;
+                case INFO_CompararBuffers__SiDiferencia2:
+                    Impout(MJI_Func16_Info2);
+                break;
+                case INFO_CompararBuffers__NoDiferencia:
+                    Impout(MJI_Func16_Info3);
+                break;
+                default:
+                    Impout("\tNO_DATOS");
+                break;
+            }
+        break;
+
         case Especif_CrearProceso:
-            Impout(MJI_Func1_Especif);
+            Impout(MJI_Func12_Especif);
             if (NublarError16(ptrRetDes(U16)) & INFO_CrearProceso__FLUJO_ERROR_NO_HEREDABLE) {
                 Impout("\n");
                 NumTabsLog
-                Impout("\t" MJI_Func1_Info1);
+                Impout("\t" MJI_Func12_Info1);
             }
             if (NublarError16(ptrRetDes(U16)) & INFO_CrearProceso__FLUJO_INPUT_NO_HEREDABLE) {
                 Impout("\n");
                 NumTabsLog
-                Impout("\t" MJI_Func1_Info2);
+                Impout("\t" MJI_Func12_Info2);
             }
             if (NublarError16(ptrRetDes(U16)) & INFO_CrearProceso__FLUJO_OUTPUT_NO_HEREDABLE) {
                 Impout("\n");
                 NumTabsLog
-                Impout("\t" MJI_Func1_Info3);
+                Impout("\t" MJI_Func12_Info3);
             }
             if (
                 !(
@@ -979,15 +1015,15 @@ void ImprimirMensajeInfo(
         break;
 
         case Especif_EsperaDeTerminacion:
-            Impout(MJI_Func2_Especif "\n\t");
+            Impout(MJI_Func15_Especif "\n\t");
             switch (NublarError16(ptrRetDes(U16))) {
                 case INFO_EsperaDeTerminacion__PROCESO_TERMINADO:
                     NumTabsLog
-                    Impout(MJI_Func2_Info1);
+                    Impout(MJI_Func15_Info1);
                 break;
                 case INFO_EsperaDeTerminacion__TIEMPO_AGOTADO:
                     NumTabsLog
-                    Impout(MJI_Func2_Info2);
+                    Impout(MJI_Func15_Info2);
                 break;
                 default:
                     NumTabsLog
