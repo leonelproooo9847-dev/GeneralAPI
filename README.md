@@ -24,4 +24,4 @@ Biblioteca de funciones de uso general que proporciona una capa de abstracción 
 | Agregar función complementaria a `ImprimirMensajeDeError` para mostrar códigos de `GetLastError()` | Incompleto | Normal |
 | Verificar el flujo del programa con todas las funciones utilizadas en un mismo programa | Incompleto | Normal |
 | Mejorar `CrearProceso` en Windows | En curso | Normal |
-| Implementar la variante en Linux | Incompleto | Alta |
+| Implementar la variante en Linux | Incompleto | Baja |
