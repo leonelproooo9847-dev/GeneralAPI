@@ -5,6 +5,7 @@
     #include <stdint.h>
     #include "../DefGeneral.h"
     #include "DefErrorAPI.h"
+    #include "DefInfoAPI.h"
     #include "../FuncGeneralAPI/FuncGeneral.h"
     #include "ErrorOSAPI/DefErrorWin.h"
     #include "ProcesosAPI/LibProcesosWin.h"
