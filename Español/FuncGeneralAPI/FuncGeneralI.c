@@ -1,9 +1,36 @@
 
 #include "FuncGeneral.h"
 
+U16 LeerBit(
+    Byte_t BYTE,
+    U8 BIT_DE_0_A_7
+) {
+    if (BIT_DE_0_A_7 > 7) return LeerBit_Error_Indice_De_Bit_Invalido;
+
+    if (BYTE & (0x10>>BIT_DE_0_A_7))
+        return INFO_LeerBit__1;
+    return INFO_LeerBit__0;
+}
+
+Byte_t EscribirBit(
+    Byte_t *BYTE,
+    U8 BIT_DE_0_A_7,
+    Bool_t ESTADO_DE_BIT_EN_1
+) {
+    if (BYTE == NULL) return EscribirBit_Error_Puntero_A_Byte_NULL;
+    if (BIT_DE_0_A_7 > 7) return EscribirBit_Error_Indice_De_Bit_Invalido;
+
+    if (ESTADO_DE_BIT_EN_1 == Si)
+        *BYTE |= (0x10>>BIT_DE_0_A_7);
+    else
+        *BYTE &= ~(0x10>>BIT_DE_0_A_7);
+
+    return 0;
+}
+
 Byte_t SacarDirectorioActual(
-    char*  UBICACION_ACTUAL_DE_ESTE_ARCHIVO_entrada,
-    char*  UBICACION_MODIFICADA_resultado,
+    char  *UBICACION_ACTUAL_DE_ESTE_ARCHIVO_entrada,
+    char  *UBICACION_MODIFICADA_resultado,
     size_t LONGITUD_DEL_BUFFER_DE_RESULTADO,
     Bool_t DEJAR_BARRA_INVERTIDA
 ) {
@@ -57,7 +84,7 @@ Byte_t SacarDirectorioActual(
 
 
 Byte_t LimpiarBuffer(
-    Byte_t* BUFFER,
+    Byte_t *BUFFER,
     size_t  LONGITUD_DE_BUFFER
 ) {
     if (BUFFER == NULL)
@@ -95,11 +122,11 @@ Byte_t TipoReprDeSignos() {
 
 
 Byte_t CopiarBuffers(
-    void* BUFFER_ORIGEN,
-    void* BUFFER_DESTINO,
-    size_t LONGITUD_DEL_BUFFER_ORIGEN,
-    size_t LONGITUD_DEL_BUFFER_DESTINO,
-    Bool_t COMPROBAR_SOLAPAMIENTO_DE_BUFFERS
+    void   *BUFFER_ORIGEN,
+    void   *BUFFER_DESTINO,
+    size_t  LONGITUD_DEL_BUFFER_ORIGEN,
+    size_t  LONGITUD_DEL_BUFFER_DESTINO,
+    Bool_t  COMPROBAR_SOLAPAMIENTO_DE_BUFFERS
 ) {
     if (
         BUFFER_DESTINO == NULL ||
@@ -148,7 +175,7 @@ Byte_t CopiarBuffers(
 
 
 Byte_t ComprobarListaDeTexto(
-    COMPROBACION_PARAMs* PARAMETROS
+    COMPROBACION_PARAMs *PARAMETROS
 ) {
     #define dParams (*PARAMETROS)
     if (PARAMETROS == NULL)
@@ -239,6 +266,7 @@ Byte_t ComprobarListaDeTexto(
         return ComprobarListaDeTexto_Error_Etapa_No_Terminada_EXCEP3;
 
     return 0;
+    #undef dParams
 }
 
 
@@ -247,11 +275,11 @@ Byte_t ComprobarListaDeTexto(
 
 
 U16 CompararBuffers(
-    void* BUFFER_A,
-    void* BUFFER_B,
-    size_t LONGITUD_DEL_BUFFER_A,
-    size_t LONGITUD_DEL_BUFFER_B,
-    Bool_t LA_LONGITUD_DETERMINA_EL_RESULTADO
+    void   *BUFFER_A,
+    void   *BUFFER_B,
+    size_t  LONGITUD_DEL_BUFFER_A,
+    size_t  LONGITUD_DEL_BUFFER_B,
+    Bool_t  LA_LONGITUD_DETERMINA_EL_RESULTADO
 ) {
 
     if (BUFFER_A == NULL || BUFFER_B == NULL) return CompararBuffers_Error_Punteros_Buffers_NULL;
@@ -281,4 +309,153 @@ U16 CompararBuffers(
     return INFO_CompararBuffers__NoDiferencia;
 }
 
-#undef dParams
+
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+
+
+Byte_t InvertirBuffer(
+    Byte_t *BUFFER,
+    size_t LONGITUD_DE_BUFFER,
+    U8 UNIDAD_DE_BYTE_HACIA_BIT
+) {
+    if (BUFFER == NULL) return InvertirBuffer_Error_Puntero_Buffer_NULL;
+    if (LONGITUD_DE_BUFFER == 0) return InvertirBuffer_Error_Longitud_Cero;
+    switch (UNIDAD_DE_BYTE_HACIA_BIT) {
+        case UNIDAD_DE_BYTE:  case UNIDAD_DE_NIBBLE:
+        case UNIDAD_DE_DIBIT: case UNIDAD_DE_BIT:
+        break;
+        default: return InvertirBuffer_Error_Parametro_De_Unidad_Invalido;
+    }
+
+    if (UNIDAD_DE_BYTE_HACIA_BIT == UNIDAD_DE_BYTE) {
+        if (LONGITUD_DE_BUFFER == 1)
+            return 0; // no hay nada de qué invertir.
+        
+        size_t Ubicacion_para_detenerse = LONGITUD_DE_BUFFER / 2;
+        size_t PosicionByte = 0;
+
+        while (PosicionByte < Ubicacion_para_detenerse) {
+            Byte_t ElemIz = BUFFER[PosicionByte];
+            Byte_t ElemDe = BUFFER[((LONGITUD_DE_BUFFER)-1)-PosicionByte];
+
+            BUFFER[PosicionByte] = ElemDe;
+            BUFFER[((LONGITUD_DE_BUFFER)-1)-PosicionByte] = ElemIz;
+
+            ++PosicionByte;
+        }
+    } else if (UNIDAD_DE_BYTE_HACIA_BIT == UNIDAD_DE_NIBBLE) {
+        if (LONGITUD_DE_BUFFER == 1) {
+            BUFFER[0] = (((BUFFER[0])>>4) & 0x0f) | (((BUFFER[0])<<4) & 0xf0);
+            return 0;
+        }
+        size_t Ubicacion_para_detenerse = LONGITUD_DE_BUFFER / 2;
+        size_t PosicionByte = 0;
+
+        while (PosicionByte < Ubicacion_para_detenerse) {
+            Byte_t ElemIz = BUFFER[PosicionByte];
+            Byte_t ElemDe = BUFFER[((LONGITUD_DE_BUFFER)-1)-PosicionByte];
+
+            ElemIz = ((ElemIz>>4)&0x0f) | ((ElemIz<<4)&0xf0);
+            ElemDe = ((ElemDe>>4)&0x0f) | ((ElemDe<<4)&0xf0);
+
+            BUFFER[PosicionByte] = ElemDe;
+            BUFFER[((LONGITUD_DE_BUFFER)-1)-PosicionByte] = ElemIz;
+
+            ++PosicionByte;
+        }
+
+        if ((LONGITUD_DE_BUFFER % 2) != 0) {
+            BUFFER[PosicionByte] = (((BUFFER[PosicionByte])>>4) & 0x0f) | (((BUFFER[PosicionByte])<<4) & 0xf0);
+        }
+    } else if (UNIDAD_DE_BYTE_HACIA_BIT == UNIDAD_DE_DIBIT) {
+        if (LONGITUD_DE_BUFFER == 1) {
+            // 0b0101 1100
+            BUFFER[0] = (((BUFFER[0])<<6)&0xc0) | (((BUFFER[0])<<2)&0x30) | (((BUFFER[0])>>6)&0x03) | (((BUFFER[0])>>2)&0x0c);
+            return 0;
+        }
+
+        size_t Ubicacion_para_detenerse = LONGITUD_DE_BUFFER / 2;
+        size_t PosicionByte = 0;
+
+        while (PosicionByte < Ubicacion_para_detenerse) {
+            Byte_t ElemIz = BUFFER[PosicionByte];
+            Byte_t ElemDe = BUFFER[((LONGITUD_DE_BUFFER)-1)-PosicionByte];
+            // 00011011|00011011 -> 11100100|11100100
+            ElemIz = ((ElemIz<<6)&0xc0) | ((ElemIz<<2)&0x30) | ((ElemIz>>6)&0x03) | ((ElemIz>>2)&0x0c);
+            ElemDe = ((ElemDe<<6)&0xc0) | ((ElemDe<<2)&0x30) | ((ElemDe>>6)&0x03) | ((ElemDe>>2)&0x0c);
+
+            BUFFER[PosicionByte] = ElemDe;
+            BUFFER[((LONGITUD_DE_BUFFER)-1)-PosicionByte] = ElemIz;
+
+            ++PosicionByte;
+        }
+
+        if ((LONGITUD_DE_BUFFER % 2) != 0) {
+            BUFFER[PosicionByte] = (((BUFFER[PosicionByte])<<6)&0xc0) | (((BUFFER[PosicionByte])<<2)&0x30) | (((BUFFER[PosicionByte])>>6)&0x03) | (((BUFFER[PosicionByte])>>2)&0x0c);
+        }
+    } else {
+        if (LONGITUD_DE_BUFFER == 1) {
+            U8 PosicionBit = 0;
+            Byte_t Copia = BUFFER[0];
+            for (; PosicionBit < 8; PosicionBit++) {
+                U16 R = LeerBit(Copia, PosicionBit);
+                if (NublarError16(R) == INFO_LeerBit__1) {
+                    EscribirBit(&(BUFFER[0]), (7-PosicionBit), 1);
+                } else {
+                    EscribirBit(&(BUFFER[0]), (7-PosicionBit), 0);
+                }
+            }
+            return 0;
+        }
+
+        size_t Ubicacion_para_detenerse = LONGITUD_DE_BUFFER / 2;
+        size_t PosicionByte = 0;
+
+        while (PosicionByte < Ubicacion_para_detenerse) {
+            Byte_t ElemIz = BUFFER[PosicionByte];
+            Byte_t ElemDe = BUFFER[((LONGITUD_DE_BUFFER)-1)-PosicionByte];
+
+            U8 PosicionBit = 0;
+            Byte_t Copia = ElemIz;
+            for (; PosicionBit < 8; PosicionBit++) {
+                U16 R = LeerBit(Copia, PosicionBit);
+                if (NublarError16(R) == INFO_LeerBit__1) {
+                    EscribirBit(&(ElemIz), (7-PosicionBit), 1);
+                } else {
+                    EscribirBit(&(ElemIz), (7-PosicionBit), 0);
+                }
+            }
+            PosicionBit = 0;
+            Copia = ElemDe;
+            for (; PosicionBit < 8; PosicionBit++) {
+                U16 R = LeerBit(Copia, PosicionBit);
+                if (NublarError16(R) == INFO_LeerBit__1) {
+                    EscribirBit(&(ElemDe), (7-PosicionBit), 1);
+                } else {
+                    EscribirBit(&(ElemDe), (7-PosicionBit), 0);
+                }
+            }
+
+            BUFFER[PosicionByte] = ElemDe;
+            BUFFER[((LONGITUD_DE_BUFFER)-1)-PosicionByte] = ElemIz;
+
+            ++PosicionByte;
+        }
+
+        if ((LONGITUD_DE_BUFFER % 2) != 0) {
+            U8 PosicionBit = 0;
+            Byte_t Copia = BUFFER[PosicionByte];
+            for (; PosicionBit < 8; PosicionBit++) {
+                U16 R = LeerBit(Copia, PosicionBit);
+                if (NublarError16(R) == INFO_LeerBit__1) {
+                    EscribirBit(&(BUFFER[PosicionByte]), (7-PosicionBit), 1);
+                } else {
+                    EscribirBit(&(BUFFER[PosicionByte]), (7-PosicionBit), 0);
+                }
+            }
+        }
+    }
+
+    return 0;
+}
