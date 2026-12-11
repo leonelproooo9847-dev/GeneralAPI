@@ -10,44 +10,62 @@
     //|======================================================================|//
     /* funciones portables */
 
+    // LeerBit(...);
+    ///////////////////////////////////////////////////////
+    #define LeerBit_Error_Indice_De_Bit_Invalido 0x0002 //
+    /////////////////////////////////////////////////////
+
+    // EscribirBit(...);
+    /////////////////////////////////////////////////////////////
+    #define EscribirBit_Error_Puntero_A_Byte_NULL       0x01  //
+    #define EscribirBit_Error_Indice_De_Bit_Invalido    0x02 //
+    //////////////////////////////////////////////////////////
+
     // SacarDirectorioActual(...);
-    //////////////////////////////////////////////////////////////
-    #define SacarDirectorioActual_Error_Punteros_NULLs      0x01 //
+    /////////////////////////////////////////////////////////////////
+    #define SacarDirectorioActual_Error_Punteros_NULLs      0x01  //
     #define SacarDirectorioActual_Error_Longitud_Corta      0x02 //
     //////////////////////////////////////////////////////////////
 
     // LimpiarBuffer(...);
-    //////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////
     #define LimpiarBuffer_Error_Puntero_NULL                0x01 //
     //////////////////////////////////////////////////////////////
 
     // CopiarBuffer(...);
-    //////////////////////////////////////////////////////////////////////
-    #define CopiarBuffers_Error_Punteros_Buffers_NULLs               0x01 //
-    #define CopiarBuffers_Error_Longitudes_Buffers_Cero              0x02 //
-    #define CopiarBuffers_Error_Solapamiento_Buffers_Destino_Origen  0x03 //
-    #define CopiarBuffers_Error_Solapamiento_Buffers_Origen_Destino  0x04 //
+    /////////////////////////////////////////////////////////////////////////////
+    #define CopiarBuffers_Error_Punteros_Buffers_NULLs               0x01     //
+    #define CopiarBuffers_Error_Longitudes_Buffers_Cero              0x02    //
+    #define CopiarBuffers_Error_Solapamiento_Buffers_Destino_Origen  0x03   //
+    #define CopiarBuffers_Error_Solapamiento_Buffers_Origen_Destino  0x04  //
     #define CopiarBuffers_Error_Mismos_Punteros_Origen_Destino       0x05 //
-    //////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////
 
     // ComprobarListaDeTexto(...);
-    //////////////////////////////////////////////////////////////////////////////
-    #define ComprobarListaDeTexto_Error_Longitud_Cero                       0x01 //
-    #define ComprobarListaDeTexto_Error_Inicio_Con_Cero                     0x02 //
-    #define ComprobarListaDeTexto_Error_Etapa_No_Terminada_EXCEP1           0x03 //
-    #define ComprobarListaDeTexto_Error_Etapa_No_Terminada_EXCEP2           0x04 //
-    #define ComprobarListaDeTexto_Error_Etapa_No_Terminada_EXCEP3           0x05 //
-    #define ComprobarListaDeTexto_Error_Estructura_NULL                     0x06 //
-    #define ComprobarListaDeTexto_Error_Puntero_De_Lista_De_Texto_C_NULL    0x07 //
-    #define ComprobarListaDeTexto_Error_Cantidad_De_Sizes_Cero              0x08 //
+    ////////////////////////////////////////////////////////////////////////////////////////
+    #define ComprobarListaDeTexto_Error_Longitud_Cero                       0x01         //
+    #define ComprobarListaDeTexto_Error_Inicio_Con_Cero                     0x02        //
+    #define ComprobarListaDeTexto_Error_Etapa_No_Terminada_EXCEP1           0x03       //
+    #define ComprobarListaDeTexto_Error_Etapa_No_Terminada_EXCEP2           0x04      //
+    #define ComprobarListaDeTexto_Error_Etapa_No_Terminada_EXCEP3           0x05     //
+    #define ComprobarListaDeTexto_Error_Estructura_NULL                     0x06    //
+    #define ComprobarListaDeTexto_Error_Puntero_De_Lista_De_Texto_C_NULL    0x07   //
+    #define ComprobarListaDeTexto_Error_Cantidad_De_Sizes_Cero              0x08  //
     #define ComprobarListaDeTexto_Error_Lista_Sizes_Insuficientes           0x09 //
     //////////////////////////////////////////////////////////////////////////////
 
     // CompararBuffers(...);
-    ////////////////////////////////////////////////////////////////
-    #define CompararBuffers_Error_Punteros_Buffers_NULL     0x0001 //
+    ///////////////////////////////////////////////////////////////////
+    #define CompararBuffers_Error_Punteros_Buffers_NULL     0x0001  //
     #define CompararBuffers_Error_Longitudes_Ceros          0x0002 //
     ////////////////////////////////////////////////////////////////
+
+    // InvertirBuffer(...);
+    //////////////////////////////////////////////////////////////////////
+    #define InvertirBuffer_Error_Puntero_Buffer_NULL            0x01   //
+    #define InvertirBuffer_Error_Longitud_Cero                  0x02  //
+    #define InvertirBuffer_Error_Parametro_De_Unidad_Invalido   0x03 //
+    //////////////////////////////////////////////////////////////////
 
     //|============================================================================================================================================|//
     //|IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII|//
@@ -201,21 +219,24 @@
 
     // funciones especificas:
     //=========================================================================
-    #define Especif_SacarDirectorioActual       0x01
-    #define Especif_LimpiarBuffer               0x02
-    #define Especif_CopiarBuffer                0x03
-    #define Especif_ComprobarListaDeTexto       0x04
-    #define Especif_CompararBuffers             0x05
-    #define Especif_CapturarTeclaUTF8           0x06
-    #define Especif_CambiarCodigoDePagina       0x07
-    #define Especif_ObtenerCodigoDePagina       0x08
-    #define Especif_LimpiarConsola              0x09
-    #define Especif_Entrada                     0x0A
-    #define Especif_Escribir                    0x0B
-    #define Especif_CrearProceso                0x0C
-    #define Especif_CerrarManejador             0x0D
-    #define Especif_CerrarManejadoresDeProceso  0x0E
-    #define Especif_TerminarProceso             0x0F
-    #define Especif_EsperaDeTerminacion         0x10
+    #define Especif_LeerBit                     0x01
+    #define Especif_EscribirBit                 0x02
+    #define Especif_SacarDirectorioActual       0x03
+    #define Especif_LimpiarBuffer               0x04
+    #define Especif_CopiarBuffer                0x05
+    #define Especif_ComprobarListaDeTexto       0x06
+    #define Especif_CompararBuffers             0x07
+    #define Especif_InvertirBuffer              0x08
+    #define Especif_CapturarTeclaUTF8           0x09
+    #define Especif_CambiarCodigoDePagina       0x0A
+    #define Especif_ObtenerCodigoDePagina       0x0B
+    #define Especif_LimpiarConsola              0x0C
+    #define Especif_Entrada                     0x0D
+    #define Especif_Escribir                    0x0E
+    #define Especif_CrearProceso                0x0F
+    #define Especif_CerrarManejador             0x10
+    #define Especif_CerrarManejadoresDeProceso  0x11
+    #define Especif_TerminarProceso             0x12
+    #define Especif_EsperaDeTerminacion         0x13
 
 #endif
