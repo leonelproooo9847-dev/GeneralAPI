@@ -2,7 +2,7 @@
 #ifndef LIB_PROCESOS_WIN_H
     #define LIB_PROCESOS_WIN_H "NumCab: 9"
 
-    #include "DefInfo.h"
+    #include "../DefInfoAPI.h"
     #include "../DefErrorAPI.h"
     #include "../../DefGeneral.h"
 
@@ -84,8 +84,8 @@
     );
     //====================================================================
     U16 CrearProceso(
-        PARAMETROS_DEL_PROCESO*  _PARAMETROS_ENTRADA_,
-        INFORMACION_DEL_PROCESO* _INFORMACION_SALIDA_
+        PARAMETROS_DEL_PROCESO  *_PARAMETROS_ENTRADA_,
+        INFORMACION_DEL_PROCESO *_INFORMACION_SALIDA_
     );
     //====================================================================
     Byte_t CerrarManejadoresDeProceso(
@@ -101,8 +101,8 @@
     //====================================================================
     U16 EsperaDeTerminacion(
         INFORMACION_DEL_PROCESO* INFO_DEL_PROCESO,
-        U32 TIEMPO_DE_ESPERA__MILLISEGUNDOS,
-        U32* RETORNO_DEL_PROCESO_TERMINADO
+        U32  TIEMPO_DE_ESPERA__MILLISEGUNDOS,
+        U32 *RETORNO_DEL_PROCESO_TERMINADO
     );
 
 #endif
