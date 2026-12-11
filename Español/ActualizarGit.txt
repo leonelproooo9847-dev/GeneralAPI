@@ -2,7 +2,6 @@ Archivos                            | Num   |  Tipo     |           Actualizar G
 ====================================O=======O===========O=========================
 ImplemWin                           | ----- |  CARPETA  |           No
 ----FuncGeneralAPI                  | ----- |  CARPETA  |           No
--   > DefInfoFuncGeneral            | 12    |  .H       |           No
 -   > FuncGeneral                   | 0     |  .H       |           No
 -   > FuncGeneralI                  | X     |  .C       |           No
 ----Para_Windows                    | ----- |  CARPETA  |           No
@@ -19,9 +18,9 @@ ImplemWin                           | ----- |  CARPETA  |           No
 -   -   > MensajeErrorWinI          | X     |  .C       |           No
 -   -   > MensajesFuncion           | 8     |  .H       |           No
 -   ----ProcesosAPI                 | ----- |  CARPETA  |           No
--   -   > DefInfo                   | 11    |  .H       |           No
 -   -   > LibProcesosWin            | 9     |  .H       |           No
 -   -   > LibProcesosWinI           | X     |  .C       |           No
+-   > DefInfoAPI                    | 11    |  .H       |           No
 -   > DefErrorAPI                   | 2     |  .H       |           No
 -   > LibWin                        | X     |  .H       |           No
 > DefGeneral                        | 1     |  .H       |           No
