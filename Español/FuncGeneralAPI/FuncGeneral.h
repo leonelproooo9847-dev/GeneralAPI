@@ -3,7 +3,7 @@
 
     #include "../DefGeneral.h"
     #include "../Para_Windows/DefErrorAPI.h"
-    #include "DefInfoFuncGeneral.h"
+    #include "../Para_Windows/DefInfoAPI.h"
 
     #define TIPO_8bit   8
     #define TIPO_16bit  16
@@ -38,23 +38,35 @@
     // funciones:
     /*----------------------------------------------------------------------------*/
 
+    //=========================================================================
+    U16 LeerBit(
+        Byte_t BYTE,
+        U8 BIT_DE_0_A_7
+    );
+    //=========================================================================
+    Byte_t EscribirBit(
+        Byte_t *BYTE,
+        U8 BIT_DE_0_A_7,
+        Bool_t ESTADO_DE_BIT_EN_1
+    );
+    //=========================================================================
     Byte_t SacarDirectorioActual(
-        char*  UBICACION_ACTUAL_DE_ESTE_ARCHIVO_entrada,
-        char*  UBICACION_MODIFICADA_resultado,
+        char  *UBICACION_ACTUAL_DE_ESTE_ARCHIVO_entrada,
+        char  *UBICACION_MODIFICADA_resultado,
         size_t LONGITUD_DEL_BUFFER_DE_RESULTADO,
         Bool_t DEJAR_BARRA_INVERTIDA
     );
     //=========================================================================
     Byte_t LimpiarBuffer(
-        Byte_t* BUFFER,
+        Byte_t *BUFFER,
         size_t  LONGITUD_DE_BUFFER
     );
     //=========================================================================
     Byte_t TipoReprDeSignos();
     //=========================================================================
     Byte_t CopiarBuffers(
-        void* BUFFER_ORIGEN,
-        void* BUFFER_DESTINO,
+        void *BUFFER_ORIGEN,
+        void *BUFFER_DESTINO,
         size_t LONGITUD_DEL_BUFFER_ORIGEN,
         size_t LONGITUD_DEL_BUFFER_DESTINO,
         Bool_t COMPROBAR_SOLAPAMIENTO_DE_BUFFERS
@@ -66,8 +78,8 @@
     );
     //=========================================================================
     U16 CompararBuffers(
-        void* BUFFER_A,
-        void* BUFFER_B,
+        void *BUFFER_A,
+        void *BUFFER_B,
         size_t LONGITUD_DEL_BUFFER_A,
         size_t LONGITUD_DEL_BUFFER_B,
         Bool_t LA_LONGITUD_DETERMINA_EL_RESULTADO
@@ -76,24 +88,24 @@
     // TODO: Apartir de aquí, estas funciones no tienen implementaciones.
     //=========================================================================
     Byte_t InvertirBuffer(
-        Byte_t* BUFFER,
+        Byte_t *BUFFER,
         size_t LONGITUD_DE_BUFFER,
-        U8 UNIDAD__DE_BYTE_HACIA_BIT // permite byte, nibble, 2bit o bit
+        U8 UNIDAD_DE_BYTE_HACIA_BIT // permite byte, nibble, 2bit o bit
     );
     //=========================================================================
     Byte_t BuscarEnBuffer(
-        void* BUFFER,
-        void* ELEMENTO,
+        void *BUFFER,
+        void *ELEMENTO,
         size_t LONGITUD_DEL_BUFFER,
         size_t LONGITUD_DEL_ELEMENTO,
         size_t POSICION_DE_BUSQUEDA_O_CERO,
         // permite posicionar el comienzo de la busqueda en el buffer
-        size_t* UBICACION_RESULTANTE
+        size_t *UBICACION_RESULTANTE
         // no permite representacion: representacion regida a Byte_t
     );
     //=========================================================================
     Byte_t DesplazarBuffer(
-        Byte_t* BUFFER,
+        Byte_t *BUFFER,
         size_t LONGITUD_DE_BUFFER,
         size_t CANTIDAD_DE_DESPLAZAMIENTO,
         Bool_t HACIA_LA_IZQUIERDA,      // "Si" para la izquierda, "No" para la derecha
@@ -102,8 +114,8 @@
     );
     //=========================================================================
     Byte_t ConcatenarBuffers(
-        void* BUFFER_PRINCIPAL,
-        void* BUFFER_CONCATENAR,
+        void *BUFFER_PRINCIPAL,
+        void *BUFFER_CONCATENAR,
         size_t LONGITUD_DEL_BUFFER_PRINCIPAL,
         size_t LONGITUD_DEL_BUFFER_CONCATENAR,
         ssize_t UBICACION_DE_CONCATENACION_O_MenosUno
@@ -115,16 +127,16 @@
     );
     //=========================================================================
     Byte_t LlenarBuffer(
-        void* BUFFER,
-        void* PUNTERO__ELEMENTO,
+        void *BUFFER,
+        void *PUNTERO__ELEMENTO,
         size_t  LONGITUD_DEL_BUFFER,
         size_t  LONGITUD_DEL_ELEMENTO
         // no permite representacion: representacion regida a Byte_t
     );
     //=========================================================================
     Byte_t IntercambiarBuffers(
-        void* BUFFER_DESTINO,
-        void* BUFFER_B,
+        void *BUFFER_DESTINO,
+        void *BUFFER_B,
         size_t LONGITUD_DEL_BUFFER_DESTINO,
         size_t LONGITUD_DEL_BUFFER_B
         // no permite representacion: representacion regida a Byte_t
@@ -132,25 +144,25 @@
     //=========================================================================
     Byte_t TextoNumeroConversion(
         double NUMERO,
-        char* TEXTO_C,
+        char *TEXTO_C,
         Bool_t ES_ENTERO,           // "Si" para entero, "No" para float
         Bool_t ES_CON_SIGNO,        // "Si" para signo, "No" para sin signo
         Bool_t DE_TEXTO_A_NUMERO    // "Si" para hacer conversion de texto a número, "No" para la inversa.
     );
     //=========================================================================
     size_t LongitudDeTexto(
-        char* TEXTO_C,
+        char *TEXTO_C,
         U8 TIPO_DE_REPRESENTACION_DE_TEXTO
     );
     //=========================================================================
     Byte_t TextoMinusMayusConversion(
-        char* TEXTO_C,
+        char *TEXTO_C,
         Bool_t CONVERSION_A_MAYUSCULAS // "Si" para mayúsculas, "No" para mínusculas
     );
     //=========================================================================
     Byte_t ConcatenarTexto(
-        char* TEXTO_C_DESTINO,
-        char* TEXTO_C_DE_CONCATENACION
+        char *TEXTO_C_DESTINO,
+        char *TEXTO_C_DE_CONCATENACION
     );
     //=========================================================================
 
