@@ -3,6 +3,13 @@
 #ifndef MENSAJES_FUNCION_H
     #define MENSAJES_FUNCION_H "NumCab: 8"
 
+    #define MJ_Func17_Especif   "LeerBit :\n"
+    #define MJ_Func17_Err1      "\tEl indice donde se accede al bit del byte es mayor a 7."
+
+    #define MJ_Func18_Especif   "EscribirBit :\n"
+    #define MJ_Func18_Err1      "\tEl parametro de puntero a Byte_t llamado BYTE es NULL."
+    #define MJ_Func18_Err2      "\tEl indice donde se escribe el bit del byte es mayor a 7."
+
     #define MJ_Func1_Especif    "SacarDirectorioActual :\n"
     #define MJ_Func1_Err1       "\tUno o ambos parametros punteros buffer a char es NULL."
     #define MJ_Func1_Err2       "\tLongitud corta del buffer de resultado."
@@ -38,6 +45,11 @@
     #define MJ_Func16_Especif   "CompararBuffers :\n"
     #define MJ_Func16_Err1      "\tUno o ambos punteros void* a Buffer es NULL."
     #define MJ_Func16_Err2      "\tUno o ambas longitudes es cero."
+
+    #define MJ_Func19_Especif   "InvertirBuffer :\n"
+    #define MJ_Func19_Err1      "\tEl parametro de puntero a void llamado BUFFER es NULL."
+    #define MJ_Func19_Err2      "\tLa longitud proporcionada es cero."
+    #define MJ_Func19_Err3      "\tEl parametro de especificacion de unidad de inversion es invalido."
 
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
