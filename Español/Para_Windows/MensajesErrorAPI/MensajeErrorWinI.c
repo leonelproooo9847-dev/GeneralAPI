@@ -5,7 +5,7 @@
 #include <windows.h>
 
 static void escribirErr (
-    const char* _texto_,
+    const char *_texto_,
     DWORD cantidad,
     Bool_t S_ERROR 
 ) {
@@ -36,8 +36,8 @@ static void escribirErr (
 }
 
 static void imprimirErr (
-    const char* _texto_,
-    void* ptr_arg_o_NULL,
+    const char *_texto_,
+    void *ptr_arg_o_NULL,
     Bool_t ERROR__SI_O_NO
 ) {
     DWORD cantidad = 0;
@@ -91,7 +91,7 @@ static void imprimirErr (
 #define NumTabsLog if(NumTabs!=0){U32 temp=NumTabs;while(temp!=0){Impout("\t");--temp;}}
 
 void ImprimirMensajeDeError(
-    void*   PUNTERO__CODIGO_DE_RETORNO,
+    void   *PUNTERO__CODIGO_DE_RETORNO,
     U8      FUNCION_ESPECIFICA_DEL_ERROR,
     U32     NUMERO_DE_TABULACIONES_INICIALES
 ) {
@@ -129,6 +129,44 @@ void ImprimirMensajeDeError(
         switch (Especif_Funcion) {
 
             //==============================================================
+            // LeerBit
+            //==============================================================
+            case Especif_LeerBit:
+                Imperr(MJ_Func17_Especif);
+                NumTabsLog
+                switch (ptrRetDes(U16)) {
+                    case LeerBit_Error_Indice_De_Bit_Invalido:
+                        Imperr(MJ_Func17_Err1);
+                    break;
+
+                    default:
+                        Imperr("\tNO_DATOS");
+                    break;
+                }
+            break;
+
+            //==============================================================
+            // EscribirBit
+            //==============================================================
+            case Especif_EscribirBit:
+                Imperr(MJ_Func18_Especif);
+                NumTabsLog
+                switch (ptrRetDes(Byte_t)) {
+                    case EscribirBit_Error_Puntero_A_Byte_NULL:
+                        Imperr(MJ_Func18_Err1);
+                    break;
+
+                    case EscribirBit_Error_Indice_De_Bit_Invalido:
+                        Imperr(MJ_Func18_Err2);
+                    break;
+
+                    default:
+                        Imperr("\tNO_DATOS");
+                    break;
+                }
+            break;
+
+            //==============================================================
             // SacarDirectorioActual
             //==============================================================
             case Especif_SacarDirectorioActual:
@@ -145,7 +183,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -164,7 +202,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -198,7 +236,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -261,7 +299,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -278,6 +316,31 @@ void ImprimirMensajeDeError(
                     break;
                     case CompararBuffers_Error_Longitudes_Ceros:
                         Imperr(MJ_Func16_Err2);
+                    break;
+                }
+            break;
+
+            //==============================================================
+            // InvertirBuffer
+            //==============================================================
+            case Especif_InvertirBuffer:
+                Imperr(MJ_Func19_Especif);
+                NumTabsLog
+                switch (ptrRetDes(Byte_t)) {
+                    case InvertirBuffer_Error_Puntero_Buffer_NULL:
+                        Imperr(MJ_Func19_Err1);
+                    break;
+                    
+                    case InvertirBuffer_Error_Longitud_Cero:
+                        Imperr(MJ_Func19_Err2);
+                    break;
+
+                    case InvertirBuffer_Error_Parametro_De_Unidad_Invalido:
+                        Imperr(MJ_Func19_Err3);
+                    break;
+
+                    default:
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -337,7 +400,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -399,7 +462,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -435,7 +498,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -511,7 +574,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
 
                 }
@@ -614,7 +677,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
 
                 }
@@ -658,7 +721,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -682,7 +745,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -858,7 +921,7 @@ void ImprimirMensajeDeError(
                     break;
 
                     default:
-                        Imperr("NO_DATOS");
+                        Imperr("\tNO_DATOS");
                     break;
                 }
             break;
@@ -949,7 +1012,7 @@ void ImprimirMensajeDeError(
 }
 
 void ImprimirMensajeInfo(
-    void*   PUNTERO__CODIGO_DE_RETORNO,
+    void   *PUNTERO__CODIGO_DE_RETORNO,
     U8      FUNCION_ESPECIFICA_DEL_ERROR,
     U32     NUMERO_DE_TABULACIONES_INICIALES
 ) {
@@ -1027,7 +1090,7 @@ void ImprimirMensajeInfo(
                 break;
                 default:
                     NumTabsLog
-                    Impout("NO_DATOS");
+                    Impout("\tNO_DATOS");
                 break;
             }
         break;
