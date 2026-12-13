@@ -7,10 +7,15 @@ U16 LeerBit(
 ) {
     if (BIT_DE_0_A_7 > 7) return LeerBit_Error_Indice_De_Bit_Invalido;
 
-    if (BYTE & (0x10>>BIT_DE_0_A_7))
+    if (BYTE & (0x80>>BIT_DE_0_A_7))
         return INFO_LeerBit__1;
     return INFO_LeerBit__0;
 }
+
+
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+
 
 Byte_t EscribirBit(
     Byte_t *BYTE,
@@ -21,12 +26,17 @@ Byte_t EscribirBit(
     if (BIT_DE_0_A_7 > 7) return EscribirBit_Error_Indice_De_Bit_Invalido;
 
     if (ESTADO_DE_BIT_EN_1 == Si)
-        *BYTE |= (0x10>>BIT_DE_0_A_7);
+        *BYTE |= (0x80>>BIT_DE_0_A_7);
     else
-        *BYTE &= ~(0x10>>BIT_DE_0_A_7);
+        *BYTE &= ~(0x80>>BIT_DE_0_A_7);
 
     return 0;
 }
+
+
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+
 
 Byte_t SacarDirectorioActual(
     char  *UBICACION_ACTUAL_DE_ESTE_ARCHIVO_entrada,
@@ -457,5 +467,267 @@ Byte_t InvertirBuffer(
         }
     }
 
+    return 0;
+}
+
+
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+
+
+U16 BuscarEnBuffer(
+    void *BUFFER,
+    void *ELEMENTO,
+    size_t LONGITUD_DEL_BUFFER,
+    size_t LONGITUD_DEL_ELEMENTO,
+    size_t POSICION_DE_BUSQUEDA_O_CERO,
+    size_t *UBICACION_RESULTANTE_EN_BYTE
+) {
+    if (BUFFER == NULL || ELEMENTO == NULL) 
+        return BuscarEnBuffer_Error_Puntero_Buffer_O_Elemento_NULL;
+    if (LONGITUD_DEL_BUFFER == 0 || LONGITUD_DEL_ELEMENTO == 0) 
+        return BuscarEnBuffer_Error_Longitud_Buffer_O_Elemento_NULL;
+    if (POSICION_DE_BUSQUEDA_O_CERO > LONGITUD_DEL_BUFFER)
+        return BuscarEnBuffer_Error_Posicion_De_Busqueda_Mayor_A_Longitud_Buffer;
+    if (LONGITUD_DEL_ELEMENTO >= LONGITUD_DEL_BUFFER)
+        return BuscarEnBuffer_Error_Longitud_Elemento_Mayor_A_Longitud_Buffer;
+    if (POSICION_DE_BUSQUEDA_O_CERO > (LONGITUD_DEL_BUFFER - LONGITUD_DEL_ELEMENTO))
+        return BuscarEnBuffer_Error_Posicion_De_Busqueda_Fuera_De_Los_Limites;
+
+        
+    size_t UbByte = POSICION_DE_BUSQUEDA_O_CERO;
+
+    //          0x11    0x22    0x33    0x44    0x55    0x66 == 6 byte
+    //          i=0     i=1     i=2     i=3     i=4     i=5
+    // limiteUb:                                ^^^^
+    // 0x1122 == 2 byte
+    // Limite = 6-2 = 4 
+
+    Byte_t *BufferB = BUFFER;
+    Byte_t *ElementoB = ELEMENTO;
+    Bool_t Iguales = No;
+
+    while (UbByte <= LONGITUD_DEL_BUFFER-LONGITUD_DEL_ELEMENTO) {
+        if (BufferB[UbByte] == ElementoB[0]) {
+            size_t i_Elem = 0;
+            while (i_Elem < LONGITUD_DEL_ELEMENTO) {
+                if (BufferB[UbByte+i_Elem] == ElementoB[i_Elem]) {
+                    Iguales = Si;
+                } else {
+                    Iguales = No;
+                    break;
+                }
+                ++i_Elem;
+            }
+        } else {
+            Iguales = No;
+        }
+
+        if (Iguales) break;
+        ++UbByte;
+    }
+
+    if (!Iguales) {
+        return INFO_BuscarEnBuffer__Elemento_No_Encontrado;
+    }
+
+    if (UBICACION_RESULTANTE_EN_BYTE != NULL)
+        *UBICACION_RESULTANTE_EN_BYTE = UbByte;
+
+    return INFO_BuscarEnBuffer__Elemento_Encontrado;
+}
+
+
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+
+
+Byte_t DesplazarBuffer(
+    Byte_t *BUFFER,
+    size_t LONGITUD_DE_BUFFER,
+    size_t CANTIDAD_DE_DESPLAZAMIENTO,
+    Bool_t HACIA_LA_IZQUIERDA,
+    Bool_t A_UNIDAD_DE_BYTE,
+    Bool_t DESPLAZAMIENTO_CIRCULAR
+) {
+    if (BUFFER == NULL)
+        return DesplazarBuffer_Error_Puntero_Buffer_NULL;
+    if (LONGITUD_DE_BUFFER == 0)
+        return DesplazarBuffer_Error_Longitud_Es_Cero;
+    if (CANTIDAD_DE_DESPLAZAMIENTO == 0)
+        return 0;
+    
+    if (A_UNIDAD_DE_BYTE == Si) {
+        if (CANTIDAD_DE_DESPLAZAMIENTO >= LONGITUD_DE_BUFFER) {
+            if (DESPLAZAMIENTO_CIRCULAR == No) {
+                LimpiarBuffer(BUFFER, LONGITUD_DE_BUFFER);
+                // Pruebas de que pueden haber contratos justos en C (XD):
+                // |   Byte_t LimpiarBuffer(Byte_t *BUFFER, size_t LONGITUD_DE_BUFFER)
+                return 0;
+            }
+        }
+        size_t i = 0;    // es para la cantidad de desplazamiento
+
+        // 0x12 34 56 78 -circular-> 0x78 12 34 56
+        if (DESPLAZAMIENTO_CIRCULAR == Si) {
+            if (LONGITUD_DE_BUFFER == 1)
+                return 0; // no tiene sentido hacer la operación con una longitud de 1.
+            
+            while (i < CANTIDAD_DE_DESPLAZAMIENTO) {
+
+                if (HACIA_LA_IZQUIERDA == Si) {
+                    size_t des = LONGITUD_DE_BUFFER - 1;
+                    Byte_t actual = BUFFER[des];
+                    Byte_t adelante = 0;
+
+                    while (des > 0) {
+                        adelante = BUFFER[des - 1];
+
+                        BUFFER[des - 1] = actual;
+                        actual = adelante;
+
+                        --des;
+                    }
+
+                    BUFFER[LONGITUD_DE_BUFFER - 1] = actual;
+                } else {
+                    size_t des = 0; // indice del buffer para desreferencia
+                    Byte_t actual = 0;
+                    Byte_t adelante = 0;
+                    actual = BUFFER[des];
+
+                    while (des < LONGITUD_DE_BUFFER) {
+                        if (des >= (LONGITUD_DE_BUFFER-1)) {
+                            adelante = BUFFER[des-(LONGITUD_DE_BUFFER-1)];
+                        } else {
+                            adelante = BUFFER[des+1];
+                        }
+
+                        if (des >= (LONGITUD_DE_BUFFER-1)) {
+                            BUFFER[des-(LONGITUD_DE_BUFFER-1)] = actual;
+                        } else {
+                            BUFFER[des+1] = actual;
+                        }
+                        actual = adelante;
+
+                        ++des;
+                    }
+                }
+                
+                ++i;
+            }
+        } else {
+            if (LONGITUD_DE_BUFFER == 1) {
+                *BUFFER = 0;
+                return 0;
+            }
+
+            while (i < CANTIDAD_DE_DESPLAZAMIENTO) {
+                
+                if (HACIA_LA_IZQUIERDA == Si) {
+                    size_t des = LONGITUD_DE_BUFFER-1;
+                    Byte_t tmp1 = 0;
+                    Byte_t tmp2 = 0;
+                    Bool_t hay_ceros = Si;
+
+                    while (des > 0) {
+                        if (BUFFER[des] == 0x00 && hay_ceros) {
+                            --des;
+                        } else {
+                            if (hay_ceros) {
+                                tmp1 = BUFFER[des];
+                                tmp2 = BUFFER[des-1];
+
+                                BUFFER[des] = 0x00;
+                                BUFFER[des-1] = tmp1;
+                            } else {
+                                tmp1 = BUFFER[des-1];
+                                BUFFER[des-1] = tmp2;
+                                tmp2 = tmp1;
+                            }
+
+                            hay_ceros = No;
+
+                            --des;
+                        }
+
+                        if (des == 0) {
+                            if (hay_ceros)
+                                BUFFER[0] = 0;
+                            break;
+                        }
+                    }
+
+                    if (hay_ceros) {
+                        return 0;
+                        // ya no hace falta hacer más desplazamiento no circular.
+                    }
+
+                } else {
+                    size_t des = 0;
+                    Byte_t tmp1 = 0;
+                    Byte_t tmp2 = 0;
+                    Bool_t hay_ceros = Si;
+
+                    while (des < LONGITUD_DE_BUFFER) {
+                        if (BUFFER[des] == 0x00 && hay_ceros) {
+                            ++des;
+                        } else {
+                            if (hay_ceros) {
+                                tmp1 = BUFFER[des];
+                                tmp2 = BUFFER[des+1];
+
+                                BUFFER[des] = 0x00;
+                                BUFFER[des+1] = tmp1;
+                            } else {
+                                tmp1 = BUFFER[des+1];
+                                BUFFER[des+1] = tmp2;
+                                tmp2 = tmp1;
+                            }
+                            hay_ceros = No;
+
+                            ++des;
+                        }
+
+                        if (des >= (LONGITUD_DE_BUFFER - 1)) {
+                            if (hay_ceros)
+                                BUFFER[des] = 0;
+                            break;
+                        }
+                    }
+
+                    if (hay_ceros) {
+                        return 0;
+                        // ya no hace falta hacer más desplazamiento no circular.
+                    }
+                }
+                ++i;
+            }
+        }
+
+        
+    } else {
+        if ((CANTIDAD_DE_DESPLAZAMIENTO / 8) >= LONGITUD_DE_BUFFER) {
+            if (DESPLAZAMIENTO_CIRCULAR == No) {
+                LimpiarBuffer(BUFFER, LONGITUD_DE_BUFFER);
+                return 0;
+            }
+        }
+
+        if (DESPLAZAMIENTO_CIRCULAR == Si) {
+            if (HACIA_LA_IZQUIERDA == Si) {
+
+            } else {
+
+            }
+        } else {
+            if (HACIA_LA_IZQUIERDA == Si) {
+
+            } else {
+                
+            }
+        }
+    }
+    
     return 0;
 }
