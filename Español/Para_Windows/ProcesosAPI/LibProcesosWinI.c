@@ -169,8 +169,8 @@ Byte_t CerrarManejador(
 
 
 U16 CrearProceso(
-    PARAMETROS_DEL_PROCESO*  PARAMETROS_ENTRADA,
-    INFORMACION_DEL_PROCESO* INFORMACION_SALIDA
+    PARAMETROS_DEL_PROCESO  *PARAMETROS_ENTRADA,
+    INFORMACION_DEL_PROCESO *INFORMACION_SALIDA
 ) {
     #define dParams         (*PARAMETROS_ENTRADA)
     #define dInformacion    (*INFORMACION_SALIDA)
@@ -270,6 +270,7 @@ U16 CrearProceso(
     if (CENTRAL__CONFIGURACION_ACTIVA == Si) {
         
         if (dParams.Campo_configuracion.CREAR_VENTANA == Si) {
+            
             crear_ventana = Si;
             if (dParams.Campo_configuracion.Campo_dimenciones_de_ventana.PREDETERMINADOS == Si) {
                 pos_tam_predeterminado = Si;
@@ -290,40 +291,41 @@ U16 CrearProceso(
                 nombrar_ventana = No;
             
         } else if (dParams.Campo_configuracion.PERMITIR_HERENCIA_DE_CONSOLA == Si) {
-            if (dParams.Campo_configuracion.PERMITIR_HERENCIA_DE_CONSOLA == Si) {
-                herencia_de_consola = Si;
-                flujo_forzado = dParams.Campo_configuracion.Campo_herencias._BANDERAS__FORZAR_LA_HERENCIA_EN_;
+            
+            herencia_de_consola = Si;
+            flujo_forzado = dParams.Campo_configuracion.Campo_herencias._BANDERAS__FORZAR_LA_HERENCIA_EN_;
 
-                if (
-                    ((flujo_forzado & FLUJO_OUTPUT) != 0 &&
-                    (flujo_forzado & FLUJO_OUTPUT)  != FLUJO_OUTPUT)
-                    ||
-                    ((flujo_forzado & FLUJO_INPUT)  != 0 &&
-                    (flujo_forzado & FLUJO_INPUT)   != FLUJO_INPUT)
-                    ||
-                    ((flujo_forzado & FLUJO_ERROR)  != 0 &&
-                    (flujo_forzado & FLUJO_ERROR)   != FLUJO_ERROR)
-                ) {
-                    ColocarDatosRegAuto(CrearProceso_Error_Configuracion_Parametros_De_Flujos_Invalidos, 0, Especif_CrearProceso);
-                    return CrearProceso_Error_Configuracion_Parametros_De_Flujos_Invalidos;
-                }
-
-                if (dParams.Campo_configuracion.Campo_herencias.HEREDAR_FLUJO_ERROR == Si) {
-                    flujo_heredar |= FLUJO_ERROR;
-                }
-                if (dParams.Campo_configuracion.Campo_herencias.HEREDAR_FLUJO_INPUT == Si) {
-                    flujo_heredar |= FLUJO_INPUT;
-                }
-                if (dParams.Campo_configuracion.Campo_herencias.HEREDAR_FLUJO_OUTPUT == Si) {
-                    flujo_heredar |= FLUJO_OUTPUT;
-                }
-
-                if (dParams.Campo_configuracion.Campo_herencias.TERMINAR_SI_NO_ES_HEREDABLE_Y_NO_SE_FUERZA_HERENCIA == Si) {
-                    terminar = Si;
-                }
+            if (
+                ((flujo_forzado & FLUJO_OUTPUT) != 0 &&
+                (flujo_forzado & FLUJO_OUTPUT)  != FLUJO_OUTPUT)
+                ||
+                ((flujo_forzado & FLUJO_INPUT)  != 0 &&
+                (flujo_forzado & FLUJO_INPUT)   != FLUJO_INPUT)
+                ||
+                ((flujo_forzado & FLUJO_ERROR)  != 0 &&
+                (flujo_forzado & FLUJO_ERROR)   != FLUJO_ERROR)
+            ) {
+                ColocarDatosRegAuto(CrearProceso_Error_Configuracion_Parametros_De_Flujos_Invalidos, 0, Especif_CrearProceso);
+                return CrearProceso_Error_Configuracion_Parametros_De_Flujos_Invalidos;
             }
+
+            if (dParams.Campo_configuracion.Campo_herencias.HEREDAR_FLUJO_ERROR == Si) {
+                flujo_heredar |= FLUJO_ERROR;
+            }
+            if (dParams.Campo_configuracion.Campo_herencias.HEREDAR_FLUJO_INPUT == Si) {
+                flujo_heredar |= FLUJO_INPUT;
+            }
+            if (dParams.Campo_configuracion.Campo_herencias.HEREDAR_FLUJO_OUTPUT == Si) {
+                flujo_heredar |= FLUJO_OUTPUT;
+            }
+            if (dParams.Campo_configuracion.Campo_herencias.TERMINAR_SI_NO_ES_HEREDABLE_Y_NO_SE_FUERZA_HERENCIA == Si) {
+                terminar = Si;
+            }
+            
         } else {
+            
             CENTRAL__CONFIGURACION_ACTIVA = No;
+        
         }
     }
     ///////////////////
@@ -369,7 +371,9 @@ U16 CrearProceso(
         }
         Heredar = FALSE;
         flags |= CREATE_NEW_CONSOLE;
-    } else if (
+    } 
+    
+    if (
         herencia_de_consola == Si && 
         flujo_heredar != 0 && 
         CENTRAL__CONFIGURACION_ACTIVA == Si
@@ -687,7 +691,9 @@ U16 CrearProceso(
         }
 
         Creacion_de_lista_de_herencias = Si;
-    } else {
+    }
+
+    if (CENTRAL__CONFIGURACION_ACTIVA != Si) {
         informacion_1.StartupInfo.dwFlags = 0;
         Heredar = FALSE;
         flags = 0;
@@ -765,7 +771,7 @@ U16 CrearProceso(
 
 
 Byte_t CerrarManejadoresDeProceso(
-    INFORMACION_DEL_PROCESO* INFO_DEL_PROCESO
+    INFORMACION_DEL_PROCESO *INFO_DEL_PROCESO
 ) {
     #define dInformacion    (*INFO_DEL_PROCESO)
     if (INFO_DEL_PROCESO == NULL) {
@@ -805,7 +811,7 @@ Byte_t CerrarManejadoresDeProceso(
 
 
 Byte_t TerminarProceso(
-    INFORMACION_DEL_PROCESO* INFO_DEL_PROCESO,
+    INFORMACION_DEL_PROCESO *INFO_DEL_PROCESO,
     Uint_t COLOCAR_CODIGO_DE_RETORNO,
     Bool_t ESPERAR_A_QUE_TERMINE,
     Bool_t CERRAR_MANEJADORES_DEL_PROCESO
@@ -862,9 +868,9 @@ Byte_t TerminarProceso(
 /*****************************************************************************************/
 
 U16 EsperaDeTerminacion (
-    INFORMACION_DEL_PROCESO* INFO_DEL_PROCESO,
-    U32 TIEMPO_DE_ESPERA__MILLISEGUNDOS,
-    U32* RETORNO_DEL_PROCESO_TERMINADO
+    INFORMACION_DEL_PROCESO *INFO_DEL_PROCESO,
+    U32  TIEMPO_DE_ESPERA__MILLISEGUNDOS,
+    U32 *RETORNO_DEL_PROCESO_TERMINADO
 ) {
     #define desInfo (*INFO_DEL_PROCESO)
 
