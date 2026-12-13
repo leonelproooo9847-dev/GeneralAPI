@@ -93,14 +93,14 @@
         U8 UNIDAD_DE_BYTE_HACIA_BIT // permite byte, nibble, 2bit o bit
     );
     //=========================================================================
-    Byte_t BuscarEnBuffer(
+    U16 BuscarEnBuffer(
         void *BUFFER,
         void *ELEMENTO,
         size_t LONGITUD_DEL_BUFFER,
         size_t LONGITUD_DEL_ELEMENTO,
         size_t POSICION_DE_BUSQUEDA_O_CERO,
         // permite posicionar el comienzo de la busqueda en el buffer
-        size_t *UBICACION_RESULTANTE
+        size_t *UBICACION_RESULTANTE_EN_BYTE
         // no permite representacion: representacion regida a Byte_t
     );
     //=========================================================================
