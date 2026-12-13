@@ -20,8 +20,8 @@
 
 
     typedef struct {
-        char* _TEXTO_C__DIRECCION_DEL_EJECUTABLE_;
-        char* _PUNTERO_BUFFER_MODIFICABLE__LINEA_DE_COMANDOS_;
+        char *_TEXTO_C__DIRECCION_DEL_EJECUTABLE_;
+        char *_PUNTERO_BUFFER_MODIFICABLE__LINEA_DE_COMANDOS_;
         Bool_t ACTIVAR_CONFIGURACION;
         struct {
             Bool_t CREAR_VENTANA;
@@ -33,7 +33,7 @@
                 U32 _TAM_EJE_X_;
             } Campo_dimenciones_de_ventana;
             Bool_t NOMBRAR_VENTANA;
-            char* _TEXTO_C__NOMBRE_DE_LA_VENTANA_;
+            char *_TEXTO_C__NOMBRE_DE_LA_VENTANA_;
             Bool_t PERMITIR_HERENCIA_DE_CONSOLA;
             struct {
                 Bool_t HEREDAR_FLUJO_OUTPUT;
@@ -93,14 +93,14 @@
     );
     //====================================================================
     Byte_t TerminarProceso(
-        INFORMACION_DEL_PROCESO* INFO_DEL_PROCESO,
+        INFORMACION_DEL_PROCESO *INFO_DEL_PROCESO,
         Uint_t CODIGO_DE_RETORNO,
         Bool_t ESPERAR_A_QUE_TERMINE,
         Bool_t CERRAR_MANEJADORES_DEL_PROCESO
     );
     //====================================================================
     U16 EsperaDeTerminacion(
-        INFORMACION_DEL_PROCESO* INFO_DEL_PROCESO,
+        INFORMACION_DEL_PROCESO *INFO_DEL_PROCESO,
         U32  TIEMPO_DE_ESPERA__MILLISEGUNDOS,
         U32 *RETORNO_DEL_PROCESO_TERMINADO
     );
